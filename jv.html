@@ -473,19 +473,19 @@ const sit=()=>{if(S.down==='ot')return'ot'+(S.otPts||1);if(S.down==='pat')return
  if(S.down===1)return'first';if(S.need==='short')return'short';if(S.need==='long')return'long';return S.down===4?'short':'first'};
 const title=k=>k==='first'&&S.down!==1?ord(S.down)+' down · normal':L[k].t;
 const dgImg=n=>+n===99?'':S.dg?`<img class="dg" src="d/${n}.webp" alt="Diagram of play ${n}" loading="lazy">`:'';
-const SER={S1:{C:['#28'],X:['B','#12'],H:['#20'],Y:['R'],Z:['C','Tw']},
- S2:{C:['#28'],X:['B','#12'],H:['#3'],Y:['#22','#22','#16','#16'],Z:['C','Tw','#21','#10']},
- S3:{C:['#28'],X:['#13'],H:['#20'],Y:['R'],Z:['C','Tw','#10']},
- S4:{C:['#51'],X:['B','#12'],H:['#3'],Y:['#22'],Z:['#19','#21','#10']},
- S5:{C:['#51'],X:['B','#12'],H:['#20'],Y:['R'],Z:['C','Tw']},
- '3s':{C:['#51'],X:['#13'],H:['#3'],Y:['#16'],Z:['#19'],F:['#8']}};
-const FROT=['#1','#1','#1','#1','#34','#34'];
+const SER={S1:{C:['#28 EG'],X:['#4 HB','#12 AD'],H:['#20 HT'],Y:['#32 AR'],Z:['#84 CS','#2 LT']},
+ S2:{C:['#28 EG'],X:['#4 HB','#12 AD'],H:['#3 EM'],Y:['#22 CC','#22 CC','#16 QA','#16 QA'],Z:['#84 CS','#2 LT','#21 MA','#10 MM']},
+ S3:{C:['#28 EG'],X:['#13 AB'],H:['#20 HT'],Y:['#32 AR'],Z:['#84 CS','#2 LT','#10 MM']},
+ S4:{C:['#51 MA'],X:['#4 HB','#12 AD'],H:['#3 EM'],Y:['#22 CC'],Z:['#19 GJ','#21 MA','#10 MM']},
+ S5:{C:['#51 MA'],X:['#4 HB','#12 AD'],H:['#20 HT'],Y:['#32 AR'],Z:['#84 CS','#2 LT']},
+ '3s':{C:['#51 MA'],X:['#13 AB'],H:['#3 EM'],Y:['#16 QA'],Z:['#19 GJ'],F:['#8 AM']}};
+const FROT=['#1 AF','#1 AF','#1 AF','#1 AF','#34 WB','#34 WB'];
 const COL={QB:'#13213c',C:'#444',X:'#6a1b9a',H:'#1565c0',Y:'#c62828',Z:'#2e7d32',F:'#ef6c00'};
-const RULE={X:'alt. every play',Z:'alt. every play',Y:'#22 2 : #16 2',F:'#1 4 → #34 2'};
+const RULE={X:'alt. every play',Z:'alt. every play',Y:'#22 CC 2 : #16 QA 2',F:'#1 AF 4 → #34 WB 2'};
 const serAt=(h,i)=>{const t=h===2&&!S.skip3;if(t&&i<2)return'3s';return'S'+(((t?i-2:i)%5+5)%5+1)};
 const curSer=()=>serAt(S.half,S.si[S.half-1]);
 const kind=n=>n==='3s'?'3rd string · H2 series 1–2':['S1','S3','S5'].includes(n)?'starters':'2nds';
-const slotArr=(n,p)=>p==='QB'?['T']:p==='F'?(SER[n].F||FROT):SER[n][p];
+const slotArr=(n,p)=>p==='QB'?['#31 TJ']:p==='F'?(SER[n].F||FROT):SER[n][p];
 const who=(n,p,k)=>{const a=slotArr(n,p),base=p==='F'&&!SER[n].F?S.fr:S.sp;return a[(base+k+(S.off[p]||0))%a.length]};
 function endSeries(){S.si[S.half-1]++;S.sp=0;S.off={};S.luPin=false;newFlag=1}
 function lineupUI(){const n=curSer(),nx=serAt(S.half,S.si[S.half-1]+1),POS=['QB','C','X','H','Y','Z','F'];
