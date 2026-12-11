@@ -208,6 +208,22 @@ h2{font:800 22px/1.1 Archivo,system-ui,sans-serif;font-stretch:85%;margin:0 0 4p
 .twob{display:grid;place-items:center;background:#ffffff17;color:#fff;border:0;border-radius:10px;min-height:44px;padding:2px 8px;line-height:1.1;opacity:1!important}
 .twob small{font-size:10px;font-weight:800;opacity:.7}
 .twob.on{background:#d3122f}.twob.on small{opacity:1;font-size:15px;font-variant-numeric:tabular-nums}.twob.on.run{box-shadow:0 0 0 2px #fff inset}
+.htov{position:fixed;inset:0;z-index:20;background:#000a;display:grid;place-items:start center;padding:calc(env(safe-area-inset-top,0px) + 12px) 12px 12px;overflow-y:auto}
+.htin{background:var(--bg);color:var(--ink);border-radius:16px;width:min(640px,100%);padding:14px 16px 18px}
+.hth{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}.hth b{font:800 24px/1 Archivo,system-ui,sans-serif;font-stretch:80%;margin-right:auto}
+.hth .seg{border-color:var(--line)}.hth .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.htg{display:grid;grid-template-columns:repeat(auto-fit,minmax(7em,1fr));gap:8px;margin-bottom:12px}
+.htg div{border-top:3px solid var(--ink);padding-top:4px}.htg b{display:block;font:800 26px/1 Archivo,system-ui,sans-serif;font-stretch:75%}.htg span{font-size:12px;color:var(--mut)}
+.htsec{font-weight:800;font-size:14px;margin:12px 0 4px}
+.snt{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.snt th,.snt td{padding:5px 4px;border-bottom:1px solid var(--line);text-align:right}.snt th:first-child,.snt td:first-child{text-align:left}.snt td span{color:var(--mut);font-size:12px}.endmsg .snt{margin-top:8px}.gsn{flex-basis:100%;width:100%}.pgr{flex-wrap:wrap}
+.htl{list-style:none;margin:0;padding:0;font-size:14px}.htl li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line)}.htl li span:last-child{white-space:nowrap;font-weight:700}
+.htnote{font-size:13px;color:var(--mut);margin-top:10px}
+.tryrec{border:2px solid var(--ink);border-radius:12px;padding:8px 10px;margin:0 0 10px;font-size:14px}
+.tryrec b{font-size:16px}.tryrec ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:2px}.tryrec li.best{font-weight:800}
+.tryrec .why{color:var(--mut);font-size:12px;margin-top:4px}
+.outrow{padding:6px 10px 0}.outl{font-size:12px;color:var(--mut);margin-bottom:4px}
+.outc{display:flex;flex-wrap:wrap;gap:5px}.outc button{min-height:34px;padding:2px 9px;font-size:13px;font-weight:700}
+.outc button[aria-pressed=true]{background:#d3122f;color:#fff;border-color:#d3122f;text-decoration:line-through}
 .rsel{flex:1;color:#fff;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rbtn{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .rbtn button{border:0;color:#fff;font:800 17px/1.05 Archivo,system-ui,sans-serif;font-stretch:85%;min-height:52px;padding:4px}
@@ -241,7 +257,7 @@ td{border-bottom:1px solid var(--line);padding:7px 6px;vertical-align:top}
 .chip small{font-size:12px;color:var(--mut);text-align:right;line-height:1.2}
 .nextbig{display:block;width:calc(100% - 20px);margin:10px;background:var(--navy);color:#fff;border:0;font-weight:800;font-size:17px;min-height:50px}
 .upn{padding:0 10px 10px}
-.lu.fold .chips,.lu.fold .nextbig,.lu.fold .foldb,.lu.fold .upn,.lu.fold #h2b,.lu.fold #serPrev{display:none}
+.lu.fold .chips,.lu.fold .outrow,.lu.fold .nextbig,.lu.fold .foldb,.lu.fold .upn,.lu.fold #h2b,.lu.fold #serPrev{display:none}
 .mini{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;border:0;border-radius:0;text-align:left;background:color-mix(in srgb,var(--yel) 30%,var(--bg));font-weight:800;font-size:16px;padding:8px 10px;min-height:46px}
 .mini span{font-size:13px;color:var(--mut);white-space:nowrap}
 .lu:not(.fold) .mini{display:none}
@@ -293,7 +309,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
     <div class="seg" id="otPick" aria-label="Try"><button data-otp="1">1 pt · 5 · pass only</button><button data-otp="2">2 pts · 10</button><button data-otp="3">3 pts · 17</button></div>
     <div class="otr"><span class="otl" id="otThemL">Them</span><span class="ott" id="otThem"></span><span class="otb"><button data-otth="1">+1</button><button data-otth="2">+2</button><button data-otth="3">+3</button><button data-otth="0">Miss</button></span></div>
   </div>
-  <div class="frow2"><button id="flipBtn" class="flipb" aria-pressed="false">⇄ Flip field</button><button id="onsBtn" class="onsb" hidden>Onside play · reach midfield</button><div class="start" id="startRow"><label for="startAt">Drive starts</label><input id="startAt" type="number" inputmode="numeric" min="1" max="49" value="5" aria-label="Drive start, yards from our goal"><span class="sv" id="startV">= Own 5</span></div>
+  <div class="frow2"><a href="./" style="display:inline-flex;align-items:center;min-height:36px;padding:2px 10px;border:1px solid #ffffff55;border-radius:10px;color:#fff;text-decoration:none;font-weight:700;font-size:13px">⌂ JV / Varsity</a><button id="flipBtn" class="flipb" aria-pressed="false">⇄ Flip field</button><button id="htBtn" class="flipb">Halftime report</button><button id="onsBtn" class="onsb" hidden>Onside play · reach midfield</button><div class="start" id="startRow"><label for="startAt">Drive starts</label><input id="startAt" type="number" inputmode="numeric" min="1" max="49" value="5" aria-label="Drive start, yards from our goal"><span class="sv" id="startV">= Own 5</span></div>
   <div class="segs">
     <div class="seg" id="pat" aria-label="Try" hidden><button data-v="auto">Take 1 · automatic</button></div>
     <div class="seg" id="cov" aria-label="Defense look"><button data-v="c2">Cov 2</button><button data-v="man">Man</button><button data-v="?">?</button></div>
@@ -308,6 +324,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
       <div class="row"><button id="h2b" aria-pressed="false">2nd half lineup</button><button id="serPrev" aria-label="Previous series">‹</button><button id="serNext">Next series ›</button></div></div>
     <button class="mini" id="luMini"></button>
     <ul class="chips" id="chips"></ul>
+    <div class="outrow" id="outRow"></div>
     <button class="nextbig" id="serNext2">Next series ›</button>
     <button class="foldb" id="luFold">Fold lineup ▴</button>
     <details class="upn"><summary id="upT">Up next</summary><div class="scroll"><table><tbody id="upB"></tbody></table></div>
@@ -316,6 +333,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
   </div>
   <h2 id="sitT">1st down · normal</h2>
   <p class="sub" id="sitN"></p>
+  <div class="tryrec" id="tryRec" hidden></div>
   <div class="cards" id="cards"></div>
   <div id="prev"></div>
   <div class="lab">All plays</div>
@@ -342,6 +360,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 </aside>
 </main>
 
+<div class="htov" id="htOv" hidden><div class="htin"><div class="hth"><b>Halftime report</b><span class="seg" id="htSc"><button data-hs="half">This half</button><button data-hs="game">Whole game</button></span><button id="htClose">Close</button></div><div id="htBody"></div></div></div>
 <div class="resbar g"><div class="rin">
   <div class="rtop"><span class="cloud" id="cloud">Connecting</span><div class="rsel" id="rsel">Pick a call</div><button id="flag" class="flagb">Flag</button><button id="punt" class="puntb">Punt</button><button id="undo">↶ Undo</button></div>
   <div class="pen" id="penP" hidden>
@@ -380,7 +399,7 @@ const SREAD={36:'Read: does a defender run with Z (man)? How fast do they fly to
 const BUNCH=[50,51,52,53];
 const RT={pos:'+ Yds',neg:'− Yds',zero:'0 / Inc',td:'Score',to:'Turnover',punt:'Drive over'};
 const KEY='jvcaller-v2';
-const fresh=()=>({clk:{rem:1200000,run:false,at:0},onside:false,spot:5,ltg:17,newDrive:true,down:1,zone:'field',need:null,pat:'23',cov:'?',half:1,snaps:[],script:true,dg:true,si:[0,0],sp:0,fr:0,off:{},luPin:false,opp:[],usAdj:[],oto:{1:[0,0,0],2:[0,0,0]},oppMode:'auto',gameDate:'',oppName:'Opponent',skip3:false,to:{1:[0,0,0],2:[0,0,0]}});
+const fresh=()=>({out:[],clk:{rem:1200000,run:false,at:0},onside:false,spot:5,ltg:17,newDrive:true,down:1,zone:'field',need:null,pat:'23',cov:'?',half:1,snaps:[],script:true,dg:true,si:[0,0],sp:0,fr:0,off:{},luPin:false,opp:[],usAdj:[],oto:{1:[0,0,0],2:[0,0,0]},oppMode:'auto',gameDate:'',oppName:'Opponent',skip3:false,to:{1:[0,0,0],2:[0,0,0]}});
 let sbOpen=false,penOpen=false,penWho='them',endAt=null;
 let S=fresh(),sel=null,selPts=null,hist=[],rt=0,newFlag=0;
 try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.snaps)S=Object.assign(fresh(),j);const h=JSON.parse(localStorage.getItem(KEY+'h')||'[]');if(Array.isArray(h))hist=h}catch(e){}
@@ -462,30 +481,86 @@ function applyInf(code){const it=INF[penWho].find(x=>x[0]===code);if(!it)return;
  const from=S.spot,toGoal=penWho==='us'?from:GOAL-from,mv=Math.min(yd,Math.floor(toGoal/2)),half=mv<yd;
  const y=penWho==='us'?-mv:mv;const ser=typeof curSer==='function'?curSer():'';
  const rec={num:sel||OTNUM,name:(sel?P[sel][0]:''),type:'',pen:1,who:penWho,pr:eff,inf:name,note:`On ${penWho==='us'?'us':'them'} · ${name} · ${mv} yds${half?' (half the distance)':''} · ${EFF[eff]}`,r:'pen',yds:y,down:S.down,zone:S.zone,cov:S.cov,half:S.half,pat:0,ser,spot:from,ltg:S.ltg};
- S.snaps.push(rec);S.newDrive=false;if(sel&&typeof S.sp==='number'){S.sp++;if(ser!=='3s')S.fr++}
+ if(sel)rec.on=onNow(ser);S.snaps.push(rec);S.newDrive=false;if(sel&&typeof S.sp==='number'){S.sp++;if(ser!=='3s')S.fr++}
  S.spot=clampY(from+y);if(S.down==='pat'){}else if(eff==='first'){S.down=1;S.ltg=nextLine(S.spot);autoZone()}
  else{const lt0=S.ltg;if(afterMove()!=='safety'&&eff==='lod'&&S.ltg===lt0){if(S.down>=4){rec.note+=' · turnover on downs';newDrive(5);if(typeof endSeries==='function')endSeries()}else{S.down++;autoZone()}}}
  if(typeof clkRem==='function'&&clkRem()<=120000)clkStop();
  penOpen=false;penWho=null;OTCLR();render()}
+
+/* ---- halftime report ---- */
+let htScope='half';
+const nmOf=s=>s.name||(P[s.num]?P[s.num][0]:'')||String(s.num);
+const tyOf=s=>s.type||(P[s.num]?P[s.num][1]:'PASS');
+const goodR=r=>r==='pos'||r==='td';
+function htDraw(){const half=htScope==='half';const sn=S.snaps.filter(s=>!half||s.half===S.half);
+ const pl=sn.filter(s=>s.down!=='pat'&&s.down!=='ot'&&!s.punt&&!s.pen&&!s.auto);
+ const wy=pl.filter(s=>s.yds!=null),yd=wy.reduce((a,s)=>a+s.yds,0);const wk=a=>a.length?Math.round(a.filter(s=>goodR(s.r)).length/a.length*100)+'%':'—';
+ const opp=S.opp.filter(x=>!half||x.half===S.half).reduce((a,x)=>a+x.p,0);
+ const us=sn.reduce((a,s)=>a+(s.r==='td'?((s.down==='pat'||s.down==='ot')?s.pat:6):0),0)+S.usAdj.filter(x=>!half||x.half===S.half).reduce((a,x)=>a+x.p,0);
+ const tiles=[[`${us}–${opp}`,half?`Score this half`:'Score'],[pl.length,'Plays'],[wy.length?(yd/wy.length).toFixed(1):'—','Yds / play'],[wk(pl),'Worked'],[pl.filter(s=>s.r==='to').length,'Turnovers'],[sn.filter(s=>s.pen&&s.who==='us').length+' / '+sn.filter(s=>s.pen&&s.who==='them').length,'Flags us / them']];
+ const by={};pl.forEach(s=>{const k=String(s.num);const c=by[k]||(by[k]={n:0,g:0,y:0,yn:0,name:nmOf(s)});c.n++;if(goodR(s.r))c.g++;if(s.yds!=null){c.y+=s.yds;c.yn++}});
+ const calls=Object.entries(by).map(([k,c])=>({k,...c,rate:c.g/c.n,avg:c.yn?c.y/c.yn:null}));
+ const sc=c=>c.rate*2+(c.avg||0)/10+Math.min(c.n,4)*.05;
+ const top=calls.filter(c=>c.rate>=.5).sort((a,b)=>sc(b)-sc(a)).slice(0,3),bot=calls.filter(c=>c.rate<.5).sort((a,b)=>sc(a)-sc(b)).slice(0,3);
+ const line=c=>`<li><span><b>${esc(c.k)}</b> ${esc(c.name.replace(/ (Louie|Roger)$/,''))}</span><span>${c.g}/${c.n}${c.avg!=null?' · '+(c.avg>0?'+':'')+c.avg.toFixed(1):''}</span></li>`;
+ const runs=pl.filter(s=>tyOf(s)==='RUN'),pass=pl.filter(s=>tyOf(s)!=='RUN');const avgY=a=>{const w=a.filter(s=>s.yds!=null);return w.length?(w.reduce((q,s)=>q+s.yds,0)/w.length).toFixed(1):'—'};
+ const downs=[1,2,3,4].map(d=>{const a=pl.filter(s=>s.down===d);return`<li><span>${ord(d)} down</span><span>${a.length?wk(a)+' worked of '+a.length:'—'}</span></li>`}).join('');
+ const cov=['c2','man'].map(c=>{const a=pl.filter(s=>s.cov===c);return a.length?`<li><span>vs ${c==='c2'?'Cover 2':'man'}</span><span>${wk(a)} of ${a.length} · ${avgY(a)} yds</span></li>`:''}).join('');
+ const ends=sn.filter(s=>s.punt).length,tod=sn.filter(s=>(s.note||'').includes('Turnover on downs')).length;
+ const h=S.half,tl=a=>a.filter(v=>!v).length;
+ $('htBody').innerHTML=`<div class="htg">${tiles.map(([v,l])=>`<div><b>${esc(v)}</b><span>${l}</span></div>`).join('')}</div>
+ <div class="htsec">Working</div><ul class="htl">${top.map(line).join('')||'<li><span>Nothing has worked twice yet</span><span></span></li>'}</ul>
+ <div class="htsec">Not working</div><ul class="htl">${bot.map(line).join('')||'<li><span>Nothing failing yet</span><span></span></li>'}</ul>
+ <div class="htsec">Run vs pass</div><ul class="htl"><li><span>Runs</span><span>${wk(runs)} of ${runs.length} · ${avgY(runs)} yds</span></li><li><span>Passes</span><span>${wk(pass)} of ${pass.length} · ${avgY(pass)} yds</span></li></ul>
+ <div class="htsec">By down</div><ul class="htl">${downs}</ul>
+ ${cov?`<div class="htsec">Against their coverage</div><ul class="htl">${cov}</ul>`:''}
+ <div class="htsec">Drives that stalled</div><ul class="htl"><li><span>Punts</span><span>${ends}</span></li><li><span>Turnovers on downs</span><span>${tod}</span></li></ul>
+ <div class="htsec">Snaps by player${half?' (this half)':''}</div>${countsHTML(sn)}
+ <p class="htnote">Timeouts left in H${h}: us ${tl(S.to[h])}, them ${tl(S.oto[h])}. "Worked" = a gain or a score.</p>`;
+ document.querySelectorAll('#htSc button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.hs===htScope))}
+/* ---- try decision ---- */
+function tryRec(){const el=$('tryRec');if(!el)return;if(S.down!=='pat'){el.hidden=true;return}el.hidden=false;
+ const opp=S.opp.reduce((a,x)=>a+x.p,0),d=usPts()-opp;
+ const past=k=>S.snaps.filter(s=>s.down==='pat'&&s.pat===k&&!s.auto),rate=(k,prior)=>{const a=past(k);return(a.filter(s=>s.r==='td').length+prior*2)/(a.length+2)};
+ const p={1:1,2:rate(2,.45),3:rate(3,.3)};
+ const late=S.half===2;
+ const W=m=>m>=9?.97:m>=7?.9:m>=4?.8:m===3?.72:m===2?.67:m===1?.62:m===0?.5:m===-1?.38:m===-2?.33:m===-3?.28:m>=-6?.15:m>=-8?.08:.03;
+ const val=k=>late?p[k]*W(d+k)+(1-p[k])*W(d):p[k]*k;
+ const best=[1,2,3].reduce((a,k)=>val(k)>val(a)+.005?k:a,1);
+ const why=late?(d+best===0?'ties the game':d+best>0&&d<=0?'takes the lead':d+best>=9?'puts you up two scores':d+best>=7&&d<7?'makes them need a TD and a try':d+best===3||d+best===2?'a field-length score can’t tie with 1 point':'best odds this late'):(best===1?'1 is automatic; worth more than a 2 or 3 try at these odds':'your tries are converting well today');
+ el.innerHTML=`<b>Try call: ${best===1?'Take 1':'Go for '+best}</b> <span style="color:var(--mut)">(${late?'2nd half: plays the score':'1st half: plays the odds'})</span><ul>${[1,2,3].map(k=>`<li class="${k===best?'best':''}">${k===1?'Take 1 (automatic)':`Go for ${k} from the ${k===2?10:17} · ~${Math.round(p[k]*100)}%`} → ${d+k>0?'up '+(d+k):d+k<0?'down '+(-(d+k)):'tied'}</li>`).join('')}</ul><div class="why">${why}. Odds use your tries this game plus a starting guess (2 pts ~45%, 3 pts ~30%).</div>`}
+
+/* ---- out for today ---- */
+const allPlayers=()=>[...new Set([...slotArr0('S1','QB'),...Object.values(SER).flatMap(o=>Object.values(o).flat()),...FROT])];
+function outUI(){const el=$('outRow');if(!el)return;const out=S.out||[];
+ el.innerHTML=`<div class="outl">Out for today (tap to mark, tap again to bring back)</div><div class="outc">${allPlayers().map(n=>`<button data-out="${esc(n)}" aria-pressed="${out.includes(n)}">${esc(n)}</button>`).join('')}</div>`}
 const push2=()=>{hist.push(JSON.stringify(S));if(hist.length>80)hist.shift()};
 const OTNUM=0;const OTCLR=()=>{sel=null;selPts=null};
 const sit=()=>{if(S.down==='ot')return'ot'+(S.otPts||1);if(S.down==='pat')return'pat23';if(S.zone==='goal')return'goal';if(S.zone==='red')return'red';
  if(S.down===1)return'first';if(S.need==='short')return'short';if(S.need==='long')return'long';return S.down===4?'short':'first'};
 const title=k=>k==='first'&&S.down!==1?ord(S.down)+' down · normal':L[k].t;
 const dgImg=n=>+n===99?'':S.dg?`<img class="dg" src="d/${n}.webp" alt="Diagram of play ${n}" loading="lazy">`:'';
-const SER={S1:{C:['#28 EG'],X:['#4 HB','#12 AD'],H:['#20 HT'],Y:['#32 AR'],Z:['#84 CS','#2 LT']},
- S2:{C:['#28 EG'],X:['#4 HB','#12 AD'],H:['#3 EM'],Y:['#22 CC','#22 CC','#16 QA','#16 QA'],Z:['#84 CS','#2 LT','#21 MA','#10 MM']},
- S3:{C:['#28 EG'],X:['#13 AB'],H:['#20 HT'],Y:['#32 AR'],Z:['#84 CS','#2 LT','#10 MM']},
- S4:{C:['#51 MA'],X:['#4 HB','#12 AD'],H:['#3 EM'],Y:['#22 CC'],Z:['#19 GJ','#21 MA','#10 MM']},
- S5:{C:['#51 MA'],X:['#4 HB','#12 AD'],H:['#20 HT'],Y:['#32 AR'],Z:['#84 CS','#2 LT']},
- '3s':{C:['#51 MA'],X:['#13 AB'],H:['#3 EM'],Y:['#16 QA'],Z:['#19 GJ'],F:['#8 AM']}};
-const FROT=['#1 AF','#1 AF','#1 AF','#1 AF','#34 WB','#34 WB'];
+const F3=(a,b)=>[a,a,a,b,b,b];
+const SER={S1:{C:['#22 CC'],X:['#4 HB','#12 AD'],H:['#20 HT'],Y:['#32 AR'],Z:['#84 CS','#2 LT'],F:F3('#34 WB','#28 EG')},
+ S2:{C:['#22 CC'],X:['#4 HB','#12 AD'],H:['#3 EM'],Y:['#16 QA'],Z:['#84 CS','#2 LT','#21 MA'],F:F3('#28 EG','#34 WB')},
+ S3:{C:['#51 MA'],X:['#13 AB'],H:['#20 HT'],Y:['#32 AR'],Z:['#84 CS','#2 LT','#10 MM'],F:F3('#3 EM','#28 EG')},
+ S4:{C:['#22 CC'],X:['#4 HB','#12 AD'],H:['#3 EM'],Y:['#16 QA'],Z:['#19 GJ','#21 MA'],F:['#8 AM','#8 AM','#28 EG','#28 EG','#34 WB','#34 WB']},
+ S5:{C:['#51 MA'],X:['#4 HB','#12 AD'],H:['#20 HT'],Y:['#32 AR'],Z:['#84 CS','#2 LT'],F:F3('#34 WB','#3 EM')},
+ '3s':{C:['#51 MA'],X:['#13 AB'],H:['#3 EM'],Y:['#16 QA'],Z:['#19 GJ','#10 MM','#21 MA'],F:['#8 AM']}};
+const FROT=[];
 const COL={QB:'#13213c',C:'#444',X:'#6a1b9a',H:'#1565c0',Y:'#c62828',Z:'#2e7d32',F:'#ef6c00'};
-const RULE={X:'alt. every play',Z:'alt. every play',Y:'#22 CC 2 : #16 QA 2',F:'#1 AF 4 → #34 WB 2'};
+const ruleOf=(n,p)=>{const a=slotArr0(n,p);if(new Set(a).size<2)return'';let k=1;while(k<a.length&&a[k]===a[0])k++;return k===1?'new girl every play':k+' plays each, then switch'};
+const POS7=['QB','C','X','H','Y','Z','F'];
+const onNow=ser=>{const o={};POS7.forEach(p=>o[p]=who(ser,p,0));return o};
+const snapCounts=sn=>{const m={};sn.forEach(s=>{if(!s.on)return;const h=s.half===2?2:1;Object.entries(s.on).forEach(([p,n])=>{const c=m[n]||(m[n]={n:0,h1:0,h2:0,pos:{}});c.n++;c['h'+h]++;c.pos[p]=(c.pos[p]||0)+1})});return Object.entries(m).map(([nm,c])=>({nm,...c})).sort((a,b)=>b.n-a.n||a.nm.localeCompare(b.nm))};
+const tracked=sn=>sn.filter(s=>s.on).length;
+const countsHTML=sn=>{const c=snapCounts(sn),t=tracked(sn);if(!t)return'<p class="htnote">No snaps with a lineup logged yet.</p>';
+ return`<table class="snt"><thead><tr><th>Player</th><th>H1</th><th>H2</th><th>Total</th></tr></thead><tbody>${c.map(x=>`<tr><td>${esc(x.nm)} <span>${esc(Object.keys(x.pos).join('/'))}</span></td><td>${x.h1}</td><td>${x.h2}</td><td><b>${x.n}</b></td></tr>`).join('')}</tbody></table><p class="htnote">${t} snaps counted. A snap counts when a play was logged (including tries and plays wiped out by a flag). Punts and pre-snap flags don't count.</p>`};
 const serAt=(h,i)=>{const t=h===2&&!S.skip3;if(t&&i<2)return'3s';return'S'+(((t?i-2:i)%5+5)%5+1)};
 const curSer=()=>serAt(S.half,S.si[S.half-1]);
 const kind=n=>n==='3s'?'3rd string · H2 series 1–2':['S1','S3','S5'].includes(n)?'starters':'2nds';
-const slotArr=(n,p)=>p==='QB'?['#31 TJ']:p==='F'?(SER[n].F||FROT):SER[n][p];
+const slotArr0=(n,p)=>p==='QB'?['#31 TJ']:p==='F'?(SER[n].F||FROT):SER[n][p];
+const slotArr=(n,p)=>{const a=slotArr0(n,p),f=a.filter(x=>!(S.out||[]).includes(x));return f.length?f:a};
 const who=(n,p,k)=>{const a=slotArr(n,p),base=p==='F'&&!SER[n].F?S.fr:S.sp;return a[(base+k+(S.off[p]||0))%a.length]};
 function endSeries(){S.si[S.half-1]++;S.sp=0;S.off={};S.luPin=false;newFlag=1}
 function lineupUI(){const n=curSer(),nx=serAt(S.half,S.si[S.half-1]+1),POS=['QB','C','X','H','Y','Z','F'];
@@ -495,13 +570,14 @@ function lineupUI(){const n=curSer(),nx=serAt(S.half,S.si[S.half-1]+1),POS=['QB'
  $('h2b').setAttribute('aria-pressed',S.half===2);$('h2b').textContent=S.half===2?'2nd half ✓ · back to H1':'2nd half lineup';
  $('chips').innerHTML=POS.map(p=>{const a=[...new Set(slotArr(n,p))],now=who(n,p,0),nxt=who(n,p,1),rot=a.length>1;
   const names=a.map(x=>rot&&x===now?`<b>${esc(x)}</b>`:rot?`<span>${esc(x)}</span>`:esc(x)).join(rot?' / ':'');
-  return`<li><button class="chip" data-slot="${p}"><i style="background:${COL[p]}">${p}</i><span class="ns">${names}</span><small>${rot?(RULE[p]||'')+'<br>next: '+esc(nxt):''}</small></button></li>`}).join('');
+  return`<li><button class="chip" data-slot="${p}"><i style="background:${COL[p]}">${p}</i><span class="ns">${names}</span><small>${rot?ruleOf(n,p)+'<br>next: '+esc(nxt):''}</small></button></li>`}).join('');
  const open=S.sp===0||S.luPin;$('lu').classList.toggle('fold',!open);$('luFold').hidden=S.sp===0;
  const rotP=['X','Y','Z','F'].filter(p=>new Set(slotArr(n,p)).size>1);
  $('luMini').innerHTML=(rotP.length?rotP.map(p=>`<b style="color:${COL[p]}">${p}</b> ${esc(who(n,p,0))}`).join(' · '):'Same lineup all series')+'<span>full list ▾</span>';
+ outUI();
  $('serNext2').textContent=`Next series › ${nx==='3s'?'3s':'Series '+nx.slice(1)}`;
  $('upT').textContent=`Up next: ${nx==='3s'?'3s':nx} · ${kind(nx)}`;
- $('upB').innerHTML=POS.map(p=>{const a=[...new Set(slotArr(nx,p))];return`<tr><td><b style="color:${COL[p]}">${p}</b></td><td>${esc(a.join(' / '))}${a.length>1&&RULE[p]?` <span class="note">${RULE[p]}</span>`:''}</td></tr>`}).join('');
+ $('upB').innerHTML=POS.map(p=>{const a=[...new Set(slotArr(nx,p))];return`<tr><td><b style="color:${COL[p]}">${p}</b></td><td>${esc(a.join(' / '))}${a.length>1?` <span class="note">${ruleOf(nx,p)}</span>`:''}</td></tr>`}).join('');
  const h=$('luh');if(newFlag){h.classList.remove('new');void h.offsetWidth;h.classList.add('new');newFlag=0}}
 const good=r=>r==='pos'||r==='td';
 const callStats=()=>{const m={};S.snaps.forEach(s=>{if(s.auto||s.punt||s.pen||s.down==='pat'||s.down==='ot')return;const c=m[s.num]||(m[s.num]={n:0,pos:0,neg:0,zero:0,td:0,to:0,y:0,yn:0,cov:{}});c.n++;c[s.r]++;if(s.yds!=null){c.y+=s.yds;c.yn++}const cv=c.cov[s.cov]||(c.cov[s.cov]={n:0,g:0});cv.n++;if(good(s.r))cv.g++});return m};
@@ -587,7 +663,7 @@ function render(){
  $('all').innerHTML=['99',...Object.keys(P).filter(n=>n!=='99')].filter(n=>!OLD.has(n)).map(n=>`<button class="${P[n][1]}" data-n="${n}" aria-pressed="${sel===+n}" ${noRun&&P[n][1]==='RUN'?'disabled':''} title="${esc(P[n][0])}">${n==='99'?'OFF':n}<small>${n==='99'?'SCRIPT · on the fly':esc(shortNm(P[n][0]))}</small></button>`).join('');
  $('rsel').textContent=`Snap ${S.snaps.filter(s=>!s.auto).length+1} · ${curSer()} · ${ddOf(S.down,S.spot,S.ltg)} · `+(sel?`${sel} ${P[sel][0]}${pat&&selPts?' · for '+selPts:''}`:'pick a call');
  document.querySelectorAll('#rbtn button').forEach(b=>{const r=b.dataset.r,g=r[0]==='g',fy=endAt!=null?endAt-S.spot:null;b.disabled=!sel||(r==='pos'&&!pat&&fy==null);b.textContent=pat&&r==='zero'?'No good':g?b.textContent:r==='pos'?(fy==null?'Tap field':'Record '+(fy>0?'+':fy<0?'−':'')+Math.abs(fy)):r==='zero'?'Inc':RT[r];b.hidden=pat?!(g||r==='zero')||r==='g1':g});
- $('undo').disabled=!hist.length;$('punt').disabled=pat;$('flag').disabled=pat;infUI();otUI();otButtons();onsUI();clkShow();$('penP').hidden=!penOpen;$('rbtn').hidden=penOpen;document.querySelectorAll('#penWho button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pw===penWho));document.querySelectorAll('.penr button').forEach(b=>b.disabled=!penWho&&b.dataset.pr!=='x');if(penOpen)$('rsel').textContent='Flag · '+(sel?sel+' '+P[sel][0]+' · ':'')+'who, then what happens';
+ $('undo').disabled=!hist.length;$('punt').disabled=pat;$('flag').disabled=pat;infUI();tryRec();if(!$('htOv').hidden)htDraw();otUI();otButtons();onsUI();clkShow();$('penP').hidden=!penOpen;$('rbtn').hidden=penOpen;document.querySelectorAll('#penWho button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pw===penWho));document.querySelectorAll('.penr button').forEach(b=>b.disabled=!penWho&&b.dataset.pr!=='x');if(penOpen)$('rsel').textContent='Flag · '+(sel?sel+' '+P[sel][0]+' · ':'')+'who, then what happens';
  $('rbtn').style.gridTemplateColumns=pat?'repeat(3,minmax(0,1fr))':'1.4fr repeat(3,minmax(0,1fr))';
  drawField();lineupUI();stats();save()}
 
@@ -617,7 +693,7 @@ function log(r){if(!sel)return;const ons=S.onside;hist.push(JSON.stringify(S));i
  if(!pat&&(r==='pos')&&S.spot+y>=GOAL){r='td';y=GOAL-S.spot}
  const was=S.down,ser=curSer();
  const rec={num:sel,r,yds:y,down:S.down,zone:S.zone,need:S.need,cov:S.cov,half:S.half,pat:pv,ser,spot:pat?null:S.spot,ltg:pat?null:S.ltg};
- S.snaps.push(rec);S.newDrive=false;
+ rec.on=onNow(ser);S.snaps.push(rec);S.newDrive=false;
  S.sp++;S.luPin=false;if(ser!=='3s')S.fr++;
  if(pat){newDrive(5);endSeries()}
  else if(r==='td'){S.down='pat';S.pat='23'}
@@ -635,6 +711,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  else if(b.id==='h2b'){hist.push(JSON.stringify(S));S.half=S.half===2?1:2;clkReset();S.sp=0;S.off={};newFlag=1;newDrive(5);sel=null;selPts=null;render();$('lu').scrollIntoView({block:'start',behavior:'smooth'})}
  else if(pid==='half'){if(S.half!==+d.v){hist.push(JSON.stringify(S));S.half=+d.v;clkReset();S.sp=0;S.off={};newFlag=1;newDrive(5)}render()}
  else if(d.n){const pp=d.pts?+d.pts:null;if(sel===+d.n&&selPts===pp){sel=null;selPts=null}else{sel=+d.n;selPts=pp}endAt=null;render()}
+ else if(d.out!=null){push2();const o=S.out||(S.out=[]);const i=o.indexOf(d.out);if(i>=0)o.splice(i,1);else o.push(d.out);render()}
+ else if(b.id==='htBtn'){htScope='half';$('htOv').hidden=false;htDraw()}
+ else if(b.id==='htClose'){$('htOv').hidden=true}
+ else if(d.hs){htScope=d.hs;htDraw()}
  else if(b.id==='flipBtn'){S.flip=!S.flip;render()}
  else if(b.id==='twoBtn'){push2();if(!S.two){S.two=true;S.clk={rem:120000,run:true,at:Date.now()}}else if(S.clk&&S.clk.run)clkStop();else clkStart();render()}
  else if(b.id==='twoOff'){push2();clkStop();S.two=false;render()}
@@ -659,7 +739,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  else if(d.pw){penWho=d.pw;render()}
  else if(d.inf){if(d.inf==='decl'){penOpen=false;penWho=null;endAt=null;render()}else applyInf(d.inf)}
  else if(d.pr){if(d.pr!=='x'&&clkRem()<=120000)clkStop();if(d.pr==='x'){penOpen=false;render();return}hist.push(JSON.stringify(S));const ser=curSer();const lbl={replay:'replay down',lod:'loss of down',first:'1st down'}[d.pr];
-  S.snaps.push({num:sel||0,pen:1,who:penWho,pr:d.pr,note:`On ${penWho==='us'?'us':'them'} · ${lbl}`,r:'pen',yds:endAt!=null?endAt-S.spot:null,down:S.down,zone:S.zone,need:S.need,cov:S.cov,half:S.half,pat:0,ser,spot:S.spot,ltg:S.ltg});S.newDrive=false;if(endAt!=null)S.spot=endAt;
+  S.snaps.push({num:sel||0,pen:1,who:penWho,pr:d.pr,note:`On ${penWho==='us'?'us':'them'} · ${lbl}`,r:'pen',yds:endAt!=null?endAt-S.spot:null,down:S.down,zone:S.zone,need:S.need,cov:S.cov,half:S.half,pat:0,ser,spot:S.spot,ltg:S.ltg,on:sel?onNow(ser):undefined});S.newDrive=false;if(endAt!=null)S.spot=endAt;
   if(sel){S.sp++;if(ser!=='3s')S.fr++}
   if(d.pr==='first'){S.down=1;S.ltg=nextLine(S.spot);autoZone()}else if(afterMove()!=='safety'&&S.down!==1&&d.pr==='lod'){if(S.down>=4){newDrive(5);endSeries()}else{S.down++;autoZone()}}
   penOpen=false;sel=null;selPts=null;endAt=null;render()}
@@ -669,6 +749,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  else if(b.id==='endg'){endGame(b)}
  else if(b.id==='dlNow'){dlGame(window.__g,b)}
  else if(d.gdl){const g=d.gdl==='last'?lastSaved:GSTAT.list[+d.gdl];if(g)dlGame(g,b)}
+ else if(d.gsn){const g=GSTAT.list[+d.gsn],el=$('gsn'+d.gsn);if(g&&el){el.hidden=!el.hidden;if(!el.hidden)el.innerHTML=countsHTML(g.snaps||[])}}
  else if(d.gcp){const g=GSTAT.list[+d.gcp];if(g)navigator.clipboard?.writeText(gameTSV(g)).then(()=>b.textContent='Copied',()=>b.textContent='Copy blocked')}
  else if(d.gx){lastSaved=null;drawGames()}
  else if(b.id==='copy'){const t=ROWS(S.snaps).map(r=>r.join('\t')).join('\n');
@@ -690,15 +771,16 @@ const NEWGAME=()=>{const k={script:S.script,dg:S.dg,skip3:S.skip3,oppMode:'auto'
 
 const GSTAT={s:'loading',list:[]};let DBC=null,lastSaved=null,et=0;
 const csvq=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
-const gameCSV=g=>[[`${TEAM} vs ${g.opp}`,g.date,`Final ${g.us}-${g.them}`]].concat(ROWS(g.snaps||[])).map(r=>r.map(csvq).join(',')).join('\n');
-const gameTSV=g=>ROWS(g.snaps||[]).map(r=>r.join('\t')).join('\n');
+const CROWS=sn=>{const c=snapCounts(sn);return c.length?[[],['Snaps by player'],['Player','Positions','H1','H2','Total']].concat(c.map(x=>[x.nm,Object.keys(x.pos).join('/'),x.h1,x.h2,x.n])):[]};
+const gameCSV=g=>[[`${TEAM} vs ${g.opp}`,g.date,`Final ${g.us}-${g.them}`]].concat(ROWS(g.snaps||[])).concat(CROWS(g.snaps||[])).map(r=>r.map(csvq).join(',')).join('\n');
+const gameTSV=g=>ROWS(g.snaps||[]).concat(CROWS(g.snaps||[])).map(r=>r.join('\t')).join('\n');
 async function dlGame(g,btn){let d=null;try{d=await window.claude?.use?.('downloads')}catch(e){}
  if(!d){btn.textContent='Download not available here';return}
  try{await d.save({filename:`${TEAM} vs ${g.opp} ${g.date}.csv`.replace(/[^A-Za-z0-9 ._-]/g,''),data:gameCSV(g)});btn.textContent='File saved ✓'}catch(e){btn.textContent='Not downloaded'}}
 function drawGames(){const el=$('pgList');if(!el)return;
  const st={loading:'Loading saved games…',slow:'Still connecting to saved games…',off:'Saved games need this page opened on claude.ai while signed in. Use Download on End game instead.',err:'Could not load saved games right now.'}[GSTAT.s];
- el.innerHTML=GSTAT.s!=='on'?`<p class="note">${st}</p>`:GSTAT.list.length?GSTAT.list.map((g,i)=>`<div class="pgr"><div><b>${esc(g.date)}</b> vs ${esc(g.opp)} · <b>${esc(g.us)}–${esc(g.them)}</b><br><span class="note">${esc((g.snaps||[]).filter(s=>!s.auto).length)} snaps</span></div><div class="row"><button data-gdl="${i}">Download CSV</button><button data-gcp="${i}">Copy</button></div></div>`).join(''):'<p class="note">No saved games yet. Tap End game when a game is over.</p>';
- const m=$('endMsg');if(lastSaved){m.hidden=false;m.innerHTML=`<b>Game saved.</b> Panthers ${esc(lastSaved.us)}–${esc(lastSaved.them)} ${esc(lastSaved.opp)}, ${esc(lastSaved.snaps.filter(s=>!s.auto).length)} snaps. <button data-gdl="last">Download CSV</button> <button data-gx="1">OK</button>`}else m.hidden=true}
+ el.innerHTML=GSTAT.s!=='on'?`<p class="note">${st}</p>`:GSTAT.list.length?GSTAT.list.map((g,i)=>`<div class="pgr"><div><b>${esc(g.date)}</b> vs ${esc(g.opp)} · <b>${esc(g.us)}–${esc(g.them)}</b><br><span class="note">${esc((g.snaps||[]).filter(s=>!s.auto).length)} snaps</span></div><div class="row"><button data-gdl="${i}">Download CSV</button><button data-gcp="${i}">Copy</button><button data-gsn="${i}">Snap totals</button></div><div class="gsn" id="gsn${i}" hidden></div></div>`).join(''):'<p class="note">No saved games yet. Tap End game when a game is over.</p>';
+ const m=$('endMsg');if(lastSaved){m.hidden=false;m.innerHTML=`<b>Game saved.</b> Panthers ${esc(lastSaved.us)}–${esc(lastSaved.them)} ${esc(lastSaved.opp)}, ${esc(lastSaved.snaps.filter(s=>!s.auto).length)} snaps. <button data-gdl="last">Download CSV</button> <button data-gx="1">OK</button><div class="htsec">Snap totals</div>${countsHTML(lastSaved.snaps)}`}else m.hidden=true}
 (async()=>{const tm=setTimeout(()=>{if(GSTAT.s==='loading'){GSTAT.s='slow';drawGames()}},10000);let db=null;
  try{db=await window.claude?.use?.('db')}catch(e){}
  if(!db){clearTimeout(tm);GSTAT.s='off';cloudState='off';cloudShow();drawGames();return}
@@ -710,7 +792,7 @@ async function endGame(b){clearTimeout(et);
  if(!S.snaps.length&&!S.opp.length&&!S.usAdj.length){b.textContent='Nothing to save yet';setTimeout(()=>b.textContent='End game & save',2500);return}
  const d=new Date(),date=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
  const g={team:TEAM,opp:S.oppName||'Opponent',practice:S.oppMode==='practice',gameDate:S.gameDate||'',date,ended:Date.now(),us:usPts(),them:S.opp.reduce((a,x)=>a+x.p,0),snaps:SNAPSAVE(S.snaps),to:S.to,oto:S.oto};
- if(!DBC){lastSaved=null;b.textContent='Can’t save online here';const m=$('endMsg');m.hidden=false;m.innerHTML=`<b>Not saved online.</b> Saved games need claude.ai while signed in. Your game is still here. <button id="dlNow">Download CSV now</button>`;window.__g=g;sbOpen=false;render();return}
+ if(!DBC){lastSaved=null;b.textContent='Can’t save online here';const m=$('endMsg');m.hidden=false;m.innerHTML=`<b>Not saved online.</b> Saved games need claude.ai while signed in. Your game is still here. <button id="dlNow">Download CSV now</button><div class="htsec">Snap totals</div>${countsHTML(g.snaps)}`;window.__g=g;sbOpen=false;render();return}
  b.disabled=true;b.textContent='Saving…';
  try{await DBC.doc('g'+g.ended).set(JSON.parse(JSON.stringify(g)));lastSaved=g;hist.push(JSON.stringify(S));NEWGAME();sbOpen=false;sel=null;b.disabled=false;b.textContent='End game & save';render();drawGames();window.scrollTo({top:0})}
  catch(e){b.disabled=false;b.textContent='Save failed · game kept · tap to retry'}}
