@@ -182,6 +182,17 @@ h2{font:800 20px/1.1 Archivo,system-ui,sans-serif;font-stretch:85%;margin:0 0 8p
 .htnote{font-size:13px;color:var(--mut);margin-top:10px}
 .tryrec{border:2px solid var(--ink);border-radius:12px;padding:8px 10px;margin:0 0 10px;font-size:14px}
 .tryrec b{font-size:16px}
+.ydov{position:fixed;inset:0;z-index:30;background:#000b;display:flex;align-items:flex-end;justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px))}
+.ydc{background:var(--navy);color:#fff;border-radius:16px;padding:12px;width:min(440px,100%);display:grid;gap:8px}
+.ydh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;font-size:15px}.ydh span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ydh button{background:transparent;border:1px solid #ffffff55;color:#fff;min-height:36px;padding:2px 12px}
+.ydd{display:flex;align-items:center;gap:8px}.ydd b{flex:1;background:#fff;color:#0c1324;border-radius:10px;font:800 34px/1 Archivo,system-ui,sans-serif;padding:8px 12px;text-align:right;font-variant-numeric:tabular-nums}.ydd small{color:#ffffffb0;font-size:12px;max-width:110px}
+.ydk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.ydk button{min-height:50px;font:800 22px Archivo,system-ui,sans-serif;background:#ffffff1f;color:#fff;border:0}
+.ydr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.ydr button{min-height:54px;font-weight:800;font-size:18px;color:#fff;border:0}
+.ydr3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.ydr3 button{min-height:46px;font-weight:800;font-size:15px;color:#fff;border:0}
+#rbtn button{font-size:14px!important;padding:4px 1px!important;font-stretch:75%}
+@media(max-width:380px){#rbtn button{font-size:12px!important}}
+
 .chw{overflow-x:auto}.cht{width:100%;border-collapse:separate;border-spacing:3px;font-size:13px}.cht th{text-align:left;font-weight:800;vertical-align:middle;padding:2px 4px}.cht thead th{text-align:center;font-size:12px;color:var(--mut)}.cht thead th:first-child{text-align:left}.cht th small{display:block;font-weight:500;color:var(--mut);font-size:11px}
 .cht td,.chk i{text-align:center;font:800 17px/1 Archivo,system-ui,sans-serif;padding:8px 0;border-radius:7px;background:#eceef2;color:#5b6478;min-width:44px}
 .cht .c2B,.chk .c2B{background:#1f6fd6;color:#fff}.cht .c2s,.chk .c2s{background:#bcd5f6;color:#0c1324}.cht .c3B,.chk .c3B{background:#ee6b2d;color:#fff}.cht .c3s,.chk .c3s{background:#f9cdb5;color:#0c1324}.cht .cx,.chk .cx{color:#9aa1ad}
@@ -275,7 +286,7 @@ textarea{width:100%;min-height:220px;font:14px/1.4 ui-monospace,Menlo,monospace;
   <div class="tryrec" id="tryRec" hidden></div>
   <div class="pad" id="pad"></div>
   <div class="legend"><i style="background:var(--run)"></i>Run<i style="background:var(--pass)"></i>Pass<i style="background:var(--pa)"></i>Play-action</div>
-  <p class="note">Set where the drive starts, tap the play, tap the field where the play ended (nudge with −1 / +1), then Record. Inc, Score and Turnover don't need a spot. Downs and distance update on their own: reach the next zone (Ours → Midfield → Theirs) and it's a 1st down. Ours is 17 yards, Midfield 16, Theirs 17.</p>
+  <p class="note">Tap the play, type the yards on the keypad, then Gain or Loss (or Inc / 0, Score, Turnover). The ball moves on the field and downs update on their own: reach the next zone (Ours → Midfield → Theirs) and it's a 1st down. Ours is 17 yards, Midfield 16, Theirs 17. With no play picked, tap the field or use −5 −1 +1 +5 to match the officials' spot.</p>
 </section>
 
 <aside>
@@ -300,6 +311,15 @@ textarea{width:100%;min-height:220px;font:14px/1.4 ui-monospace,Menlo,monospace;
 </main>
 
 <div class="htov" id="chOv" hidden><div class="htin"><div class="hth"><b>Go for 1, 2, or 3</b><button id="chClose">Close</button></div><div id="chBody"></div></div></div>
+<div class="ydov" id="ydOv" hidden><div class="ydc" role="dialog" aria-label="Yards on this play">
+ <div class="ydh"><span id="ydT">Play</span><button id="ydX">Cancel</button></div>
+ <div class="ydd"><b id="ydV">–</b><small id="ydS">Type the yards, then Gain or Loss.</small></div>
+ <div class="ydk"><button data-yk="1">1</button><button data-yk="2">2</button><button data-yk="3">3</button><button data-yk="b" aria-label="Delete">⌫</button><button data-yk="4">4</button><button data-yk="5">5</button><button data-yk="6">6</button><button data-yk="c">Clear</button><button data-yk="7">7</button><button data-yk="8">8</button><button data-yk="9">9</button><button data-yk="0">0</button></div>
+ <div class="ydr"><button class="r-pos" data-yr="pos" id="ydG">+ Gain</button><button class="r-neg" data-yr="neg" id="ydL">− Loss</button></div>
+ <div class="ydr3"><button class="r-zero" data-yr="zero">Inc / 0</button><button class="r-td" data-yr="td">Score</button><button class="r-to" data-yr="to">Turnover</button></div>
+</div></div>
+<div class="htov" id="chOv" hidden><div class="htin"><div class="hth"><b>Go for 1, 2, or 3</b><button id="chClose">Close</button></div><div id="chBody"></div></div></div>
+<div class="htov" id="rotOv" hidden><div class="htin"><div class="hth"><b>Edit rotation</b><button id="rotClose">Done</button></div><div id="rotBody"></div></div></div>
 <div class="htov" id="htOv" hidden><div class="htin"><div class="hth"><b>Halftime report</b><span class="seg" id="htSc"><button data-hs="half">This half</button><button data-hs="game">Whole game</button></span><button id="htClose">Close</button></div><div id="htBody"></div></div></div>
 <div class="resbar g"><div class="rin">
   <div class="rtop"><span class="cloud" id="cloud">Connecting</span><div class="rsel" id="rsel">Pick a play</div><button id="flag" class="flagb">Flag</button><button id="punt" class="puntb">Punt</button><button id="undo">↶ Undo</button></div>
@@ -310,7 +330,7 @@ textarea{width:100%;min-height:220px;font:14px/1.4 ui-monospace,Menlo,monospace;
     <div class="penr"><button data-pr="replay">Replay down</button><button data-pr="lod">Loss of down</button><button data-pr="first">1st down</button><button data-pr="x">Cancel</button></div>
   </div>
   <div class="rbtn" id="rbtn">
-    <button class="r-pos" data-r="g2">Good +2</button><button class="r-pos" data-r="g3">Good +3</button><button class="r-pos" data-r="pos">Tap field</button><button class="r-zero" data-r="zero">0 / Inc</button><button class="r-td" data-r="td">Score</button><button class="r-to" data-r="to">Turnover</button><button class="r-pos" data-r="otg">Good</button><button class="r-zero" data-r="otx">No good</button><button class="r-td" data-r="otft">Flag on them</button><button class="r-to" data-r="otfu">Flag on us</button>
+    <button class="r-pos" data-r="g2">Good +2</button><button class="r-pos" data-r="g3">Good +3</button><button class="r-pos" data-r="pos">+ Yds</button><button class="r-neg" data-r="neg">− Yds</button><button class="r-zero" data-r="zero">0 / Inc</button><button class="r-td" data-r="td">Score</button><button class="r-to" data-r="to">Turnover</button><button class="r-pos" data-r="otg">Good</button><button class="r-zero" data-r="otx">No good</button><button class="r-td" data-r="otft">Flag on them</button><button class="r-to" data-r="otfu">Flag on us</button>
   </div>
 </div></div>
 
@@ -372,8 +392,9 @@ const DEF=`10 Dot Left SQ Hawks | RUN
 64 Trips Left All Stick Flip | PASS
 65 Trips Right All Stick Flip | PASS
 66 Trips Left H Stick Flip | PASS
-67 Trips Right H Stick Flip | PASS`;
-const PLV='arlington-1214';
+67 Trips Right H Stick Flip | PASS
+68 Scrum Pass | PASS`;
+const PLV='arlington-1214b';
 const parse=t=>{const o={};t.split('\n').forEach(l=>{const m=l.trim().match(/^(\d{1,3})\s+(.+?)(?:\s*\|\s*(RUN|PASS|P-A|RPO|OS))?\s*$/i);if(m)o[m[1]]=[m[2].slice(0,60),(m[3]||'PASS').toUpperCase()]});return o};
 const RT={pos:'Gain',neg:'Loss',zero:'0 / Inc',td:'Score',to:'Turnover',punt:'Drive over'};
 const KEY='varsity-tracker-v2';
@@ -535,8 +556,8 @@ function render(){
  $('pad').innerHTML=['99','98',...Object.keys(P).filter(n=>n!=='99'&&n!=='98').sort((a,b)=>a-b)].map(n=>`<button class="${P[n][1]}" data-n="${n}" aria-pressed="${sel===n}" title="${esc(P[n][0])}">${n==='99'?'OFF':n==='98'?'KNEEL':n}<small>${n==='98'?'Victory · run the clock':esc(fm(P[n][0])+P[n][0].replace(/^(Early|Trips|Dot|Bunch|Coil|Stack)\s+(Right|Left)\s+/,'').replace(/\b([A-Z]{1,2}IQ|[A-Z]{1,2}AQ|SQ)\b\s*/g,'').replace(/^Bunch\s+/,'').replace(/\s+Run(?=\s+(Louie|Roger)$|$)/,'').replace(/\b(Boot|Lasso|Rodeo|Angels|Padres) Pass\b/,'$1').replace(/\s+(Louie|Roger)$/,''))}</small></button>`).join('');
  const sn=S.snaps.filter(s=>!s.auto).length+1;
  $('rsel').textContent=`Snap ${sn} · ${ddOf(S.down,S.spot,S.ltg)} · `+(sel?`${sel} ${P[sel][0]}`:'pick a play');
- document.querySelectorAll('#rbtn button').forEach(b=>{const r=b.dataset.r,g=r[0]==='g',fy=endAt!=null?endAt-S.spot:null;b.disabled=!sel||(r==='pos'&&fy==null);b.hidden=pat?!(g||r==='zero'):g;b.textContent=pat&&r==='zero'?'No good':g?b.textContent:r==='pos'?(fy==null?'Tap field':'Record '+(fy>0?'+':fy<0?'−':'')+Math.abs(fy)):r==='zero'?'Inc':RT[r]});
- $('rbtn').style.gridTemplateColumns=pat?'repeat(3,minmax(0,1fr))':'1.4fr repeat(3,minmax(0,1fr))';
+ document.querySelectorAll('#rbtn button').forEach(b=>{const r=b.dataset.r,g=r[0]==='g',fy=endAt!=null?endAt-S.spot:null;b.disabled=!sel;b.hidden=pat?!(g||r==='zero'):g;b.textContent=pat&&r==='zero'?'No good':g?b.textContent:r==='pos'?(fy==null?'+ Yds':'Record '+(fy>0?'+':fy<0?'−':'')+Math.abs(fy)):r==='neg'?'− Yds':r==='zero'?'Inc / 0':RT[r]});
+ $('rbtn').style.gridTemplateColumns=pat?'repeat(3,minmax(0,1fr))':'repeat(5,minmax(0,1fr))';
  $('undo').disabled=!hist.length;$('punt').disabled=pat;$('flag').disabled=pat;infUI();tryRec();if(!$('htOv').hidden)htDraw();otUI();otButtons();onsUI();clkShow();$('penP').hidden=!penOpen;$('rbtn').hidden=penOpen;document.querySelectorAll('#penWho button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pw===penWho));document.querySelectorAll('.penr button').forEach(b=>b.disabled=!penWho&&b.dataset.pr!=='x');if(penOpen)$('rsel').textContent='Flag · '+(sel?sel+' '+P[sel][0]+' · ':'')+'who, then what happens';
  drawField();stats();save()}
 
@@ -582,12 +603,22 @@ function log(r){if(!sel)return;const ons=S.onside;push();
   else if(S.spot<ltg0){if(was<4)S.down=was+1;else{rec.note='Turnover on downs';newDrive(5)}}}
  sel=null;yds=null;endAt=null;postSnap(rec,ons);render()}
 
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset,pid=b.parentElement.id;
+let ydBuf='';
+const ydUI=()=>{$('ydV').textContent=ydBuf===''?'–':ydBuf;$('ydG').textContent='+ Gain'+(ydBuf?' '+ydBuf:'');$('ydL').textContent='− Loss'+(ydBuf?' '+ydBuf:'')};
+const ydOpen=()=>{ydBuf='';$('ydT').textContent=sel==99?'Off script':sel==98?'Kneel down':sel+' '+P[sel][0];$('ydS').textContent=`${ddOf(S.down,S.spot,S.ltg)} · ${spotTxt(S.spot)}. Type the yards, then Gain or Loss.`;ydUI();$('ydOv').hidden=false};
+document.addEventListener('click',e=>{
+ const yb=e.target.closest('button');
+ if(yb&&yb.closest('#ydOv')){const q=yb.dataset;
+  if(q.yk){ydBuf=q.yk==='b'?ydBuf.slice(0,-1):q.yk==='c'?'':(ydBuf+q.yk).replace(/^0+(?=\d)/,'').slice(0,2);ydUI()}
+  else if(q.yr){const v=ydBuf===''?null:+ydBuf;$('ydOv').hidden=true;endAt=null;yds=(q.yr==='pos'||q.yr==='neg')?v:null;log(q.yr)}
+  else if(yb.id==='ydX'){$('ydOv').hidden=true;sel=null;render()}
+  return}
+ const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset,pid=b.parentElement.id;
  if(d.d){push();S.down=d.d==='pat'?'pat':+d.d;if(S.down===1)S.ltg=nextLine(S.spot);render()}
  else if(d.nudge){if(sel||penOpen)endAt=clampY((endAt??S.spot)+ +d.nudge);else{push();S.spot=Math.max(1,Math.min(49,S.spot+ +d.nudge));if(S.newDrive||S.down===1)S.ltg=nextLine(S.spot);autoZone()}render()}
  else if(pid==='cov'){S.cov=d.v;render()}
  else if(pid==='pat'){clkStop();push();S.snaps.push({num:'',auto:1,r:'td',down:'pat',zone:'field',cov:'?',half:S.half,pat:1});newDrive(5);sel=null;render()}
- else if(d.n){sel=sel===d.n?null:d.n;endAt=null;render()}
+ else if(d.n){sel=sel===d.n?null:d.n;endAt=null;render();if(sel&&!penOpen&&typeof S.down==='number')ydOpen()}
  else if(d.k){let t=yds==null?'':String(yds);t=d.k==='c'?'':d.k==='b'?t.slice(0,-1):(t+d.k).replace(/^0+(?=\d)/,'').slice(0,2);yds=t===''?null:+t;endAt=null;render()}
  else if(d.tc){S.tryClk=+d.tc;render()}
  else if(b.id==='htBtn'){htScope='half';$('htOv').hidden=false;htDraw()}
@@ -681,5 +712,5 @@ render();drawGames();cloudShow();
 }
 </script>
 
-<div style="text-align:center;font:12px system-ui,sans-serif;color:#8a94a8;padding:10px 0 calc(20px + env(safe-area-inset-bottom,0px))">App version: Dec 14, 1:10 PM</div>
+<div style="text-align:center;font:12px system-ui,sans-serif;color:#8a94a8;padding:10px 0 calc(20px + env(safe-area-inset-bottom,0px))">App version: Dec 14, 1:17 PM</div>
 <script>if('serviceWorker' in navigator)window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update().catch(()=>{})}).catch(()=>{});let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(done)return;done=true;location.reload()})});</script></body></html>
