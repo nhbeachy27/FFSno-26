@@ -316,55 +316,64 @@ textarea{width:100%;min-height:220px;font:14px/1.4 ui-monospace,Menlo,monospace;
 
 <script>
 {
-const DEF=`10 Dot Left SQ Hawks Run Louie | RUN
-11 Dot Right HIQ Chiefs Run Louie | RUN
-12 Early Left FIQ Browns Run Louie | RUN
-13 Early Right FIQ Browns Reverse Run Louie | RUN
-14 Trips Right ZIQ Bronco Run Louie | RUN
-15 Dot Right Tatis Run Louie | RUN
-16 Coil Right HIQ Chiefs Run Louie | RUN
-17 Dot Right SQ Hawks Run Roger | RUN
-18 Dot Left HIQ Chiefs Run Roger | RUN
-19 Early Right FIQ Browns Run Roger | RUN
-20 Early Left FIQ Browns Reverse Run Roger | RUN
-21 Trips Left XIQ Bronco Run Roger | RUN
-22 Dot Left Trout Run Roger | RUN
-23 Coil Left HIQ Chiefs Run Roger | RUN
+const DEF=`10 Dot Left SQ Hawks | RUN
+11 Dot Right HIQ Chiefs | RUN
+12 Early Left FIQ Browns | RUN
+13 Early Right FIQ Browns Reverse | RUN
+14 Trips Right ZIQ Bronco | RUN
+15 Dot Right Tatis | RUN
+16 Coil Right HIQ Chiefs | RUN
+17 Dot Right SQ Hawks | RUN
+18 Dot Left HIQ Chiefs | RUN
+19 Early Right FIQ Browns | RUN
+20 Early Left FIQ Browns Reverse | RUN
+21 Trips Left XIQ Bronco | RUN
+22 Dot Left Trout | RUN
+23 Coil Left HIQ Chiefs | RUN
 24 Dot Left Dragon | PASS
 25 Trips Left All Stick | PASS
 26 Trips Left H Stick | PASS
 27 Dot Left Smash | PASS
 28 Dot Left Dozen | PASS
 29 Dot Left Scissors | PASS
-30 Early Left FIQ Browns Pass Louie | P-A
-31 Dot Left SQ Hawks Pass Louie | P-A
-32 Dot Left HIQ Chiefs Boot Pass Louie | PASS
-33 Coil Left HIQ Chiefs Boot Pass Louie | PASS
-34 Angels Pass Louie | PASS
-35 Trips Left Lasso Pass | PASS
-36 Trips Right Lasso Pass | PASS
+30 Early Left FIQ Browns PA | P-A
+31 Dot Left SQ Hawks PA | P-A
+32 Dot Left HIQ Chiefs Boot | P-A
+33 Coil Left HIQ Chiefs Boot | P-A
+34 Angels | PASS
+35 Trips Left Lasso | PASS
+36 Trips Right Lasso | PASS
 37 Dot Right Dragon | PASS
 38 Trips Right All Stick | PASS
 39 Trips Right H Stick | PASS
 41 Dot Right Smash | PASS
 42 Dot Right Dozen | PASS
 43 Dot Right Scissors | PASS
-44 Early Right FIQ Browns Pass Roger | P-A
-45 Dot Right SQ Hawks Pass Roger | P-A
-46 Dot Right HIQ Chiefs Boot Pass Roger | PASS
-47 Coil Right HIQ Chiefs Boot Pass Roger | PASS
-48 Padres Pass Roger | PASS
-49 Trips Right Rodeo Pass | PASS
-50 Trips Left Rodeo Pass | PASS
-51 Trips Right ZIQ Bear Louie | RUN
-52 Trips Left XIQ Bear Roger | RUN
+44 Early Right FIQ Browns PA | P-A
+45 Dot Right SQ Hawks PA | P-A
+46 Dot Right HIQ Chiefs Boot | P-A
+47 Coil Right HIQ Chiefs Boot | P-A
+48 Padres | PASS
+49 Trips Right Rodeo | PASS
+50 Trips Left Rodeo | PASS
+51 Trips Right ZIQ Bear | RUN
+52 Trips Left XIQ Bear | RUN
 53 Trips Left All Stick F Out C Quick | PASS
 54 Trips Right All Stick F Out C Quick | PASS
 55 Trips Left All Stick Y Go | PASS
 56 Trips Right Dozen Y Go | PASS
 57 Scrum | RUN
 58 Trips Left X Snag | PASS
-59 Trips Right Z Snag | PASS`;
+59 Trips Right Z Snag | PASS
+60 Dot Left Aggies | PASS
+61 Trips Left Lasso Trade | PASS
+62 Dot Right Aggies | PASS
+63 Trips Right Rodeo Trade | PASS
+64 Trips Left All Stick Flip | PASS
+65 Trips Right All Stick Flip | PASS
+66 Trips Left H Stick Flip | PASS
+67 Trips Right H Stick Flip | PASS`;
+const PLV='arlington-1214';
 const parse=t=>{const o={};t.split('\n').forEach(l=>{const m=l.trim().match(/^(\d{1,3})\s+(.+?)(?:\s*\|\s*(RUN|PASS|P-A|RPO|OS))?\s*$/i);if(m)o[m[1]]=[m[2].slice(0,60),(m[3]||'PASS').toUpperCase()]});return o};
 const RT={pos:'Gain',neg:'Loss',zero:'0 / Inc',td:'Score',to:'Turnover',punt:'Drive over'};
 const KEY='varsity-tracker-v2';
@@ -372,6 +381,7 @@ const fresh=()=>({clk:{rem:1800000,run:false,at:0},onside:false,spot:5,ltg:17,ne
 let endAt=null;
 let S=fresh(),sel=null,yds=null,hist=[],rt=0,sbOpen=false,penOpen=false,penWho='them';
 try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.snaps)S=Object.assign(fresh(),j);const h=JSON.parse(localStorage.getItem(KEY+'h')||'[]');if(Array.isArray(h))hist=h}catch(e){}
+if(S.plv!==PLV&&!(S.snaps||[]).length){S.playsTxt=DEF;S.plv=PLV}
 let P=parse(S.playsTxt);if(!Object.keys(P).length)P=parse(DEF);P[99]=['Off script','OS'];P[98]=['Kneel down','KN'];
 const save=()=>{const js=JSON.stringify({...S,savedAt:0});if(js!==lastJS){lastJS=js;S.savedAt=Date.now();cloudQ()}try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(KEY+'h',JSON.stringify(hist.slice(-40)))}catch(e){}};
 const $=id=>document.getElementById(id);
@@ -609,7 +619,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
   penOpen=false;sel=null;yds=null;endAt=null;render()}
  else if(b.id==='punt'){clkStop();push();S.snaps.push({num:'',punt:1,name:'Punt',type:'',r:'punt',yds:null,down:S.down,zone:S.zone,cov:S.cov,half:S.half,pat:0,spot:S.spot,ltg:S.ltg});newDrive(5);sel=null;yds=null;endAt=null;render()}
  else if(b.id==='undo'){if(hist.length){S=JSON.parse(hist.pop());P=parse(S.playsTxt);P[99]=['Off script','OS'];P[98]=['Kneel down','KN'];sel=null;yds=null;endAt=null;render()}}
- else if(b.id==='reset'){clearTimeout(rt);if(b.dataset.c){push();const k={oppMode:S.oppMode==='practice'?'practice':'auto',oppName:S.oppMode==='practice'?'Practice':'Opponent',playsTxt:S.playsTxt};S=Object.assign(fresh(),k);b.dataset.c='';b.textContent='Restart game';sel=null;yds=null;render()}else{b.dataset.c='1';b.textContent='Tap again to wipe';rt=setTimeout(()=>{b.dataset.c='';b.textContent='Restart game'},4000)}}
+ else if(b.id==='reset'){clearTimeout(rt);if(b.dataset.c){push();const k={oppMode:S.oppMode==='practice'?'practice':'auto',oppName:S.oppMode==='practice'?'Practice':'Opponent',playsTxt:S.playsTxt,plv:S.plv};S=Object.assign(fresh(),k);b.dataset.c='';b.textContent='Restart game';sel=null;yds=null;render()}else{b.dataset.c='1';b.textContent='Tap again to wipe';rt=setTimeout(()=>{b.dataset.c='';b.textContent='Restart game'},4000)}}
  else if(b.id==='savePlays'){const np=parse($('plays').value);if(Object.keys(np).length){push();S.playsTxt=$('plays').value;P=np;P[99]=['Off script','OS'];P[98]=['Kneel down','KN'];$('msg').textContent=`Saved ${Object.keys(np).length} plays`;render()}else $('msg').textContent='No plays found in that list'}
  else if(b.id==='defPlays'){$('plays').value=DEF;$('msg').textContent='Default list loaded, tap Save'}
  else if(b.id==='endg'){endGame(b)}
@@ -627,7 +637,7 @@ $('plays').value=S.playsTxt;
 const TEAM='Varsity';
 const ROWS=sn=>{let no=0;return[['#','Half','Down & dist','Ball on','Play','Type','Result','Yds','Note']].concat(sn.map(s=>[s.auto?'-':++no,'H'+s.half,s.spot!=null&&s.down!=='pat'?ddOf(s.down,s.spot,s.ltg):ord(s.down),s.spot!=null?spotTxt(s.spot):'',pname(s),s.auto?'':ptype(s),(s.down==='pat'||(s.down==='ot'&&!s.pen))?(s.r==='td'?(s.down==='ot'?'OT good +':'PAT good +')+s.pat:'PAT no good'):(s.pen?s.note:RT[s.r]),s.yds==null?'':s.yds,s.r==='pen'?'':s.note||'']))};
 const SNAPSAVE=sn=>sn.map(s=>({...s}));
-const NEWGAME=()=>{const k={oppMode:'auto',oppName:'Opponent',playsTxt:S.playsTxt};S=Object.assign(fresh(),k);yds=null};
+const NEWGAME=()=>{const k={oppMode:'auto',oppName:'Opponent',playsTxt:S.playsTxt,plv:S.plv};S=Object.assign(fresh(),k);yds=null};
 
 const GSTAT={s:'loading',list:[]};let DBC=null,lastSaved=null,et=0;
 const csvq=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
@@ -655,7 +665,7 @@ async function endGame(b){clearTimeout(et);
  b.disabled=true;b.textContent='Saving…';
  try{await DBC.doc('g'+g.ended).set(JSON.parse(JSON.stringify(g)));lastSaved=g;hist.push(JSON.stringify(S));NEWGAME();sbOpen=false;sel=null;b.disabled=false;b.textContent='End game & save';render();drawGames();window.scrollTo({top:0})}
  catch(e){b.disabled=false;b.textContent='Save failed · game kept · tap to retry'}}
-const REHY=()=>{P=parse(S.playsTxt);if(!Object.keys(P).length)P=parse(DEF);P[99]=['Off script','OS'];P[98]=['Kneel down','KN'];sel=null;yds=null};
+const REHY=()=>{if(S.plv!==PLV&&!(S.snaps||[]).length){S.playsTxt=DEF;S.plv=PLV}P=parse(S.playsTxt);if(!Object.keys(P).length)P=parse(DEF);P[99]=['Off script','OS'];P[98]=['Kneel down','KN'];sel=null;yds=null};
 let lastJS=null,DBR=null,cloudReady=false,cloudBusy=false,cloudPend=false,cloudT=0,cloudState='wait';
 function cloudShow(){const c=$('cloud');if(!c)return;const m={wait:['#9aa4bb','Connecting'],ok:['#41d083','Saved'],busy:['#ffd21f','Saving'],off:['#ff4d64','Phone only'],err:['#ff4d64','Retrying']}[cloudState];c.style.setProperty('--c',m[0]);c.textContent=m[1];c.title={wait:'Connecting to online save',ok:'Every snap is saved on this phone',busy:'Saving online',off:'Online save not available here: this game is only on this device',err:'Online save failed, retrying. The game is still on this device.'}[cloudState]}
 function cloudQ(){if(!cloudReady)return;clearTimeout(cloudT);cloudT=setTimeout(cloudPush,400)}
@@ -671,5 +681,5 @@ render();drawGames();cloudShow();
 }
 </script>
 
-<div style="text-align:center;font:12px system-ui,sans-serif;color:#8a94a8;padding:10px 0 calc(20px + env(safe-area-inset-bottom,0px))">App version: Dec 14, 9:52 AM</div>
+<div style="text-align:center;font:12px system-ui,sans-serif;color:#8a94a8;padding:10px 0 calc(20px + env(safe-area-inset-bottom,0px))">App version: Dec 14, 1:10 PM</div>
 <script>if('serviceWorker' in navigator)window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update().catch(()=>{})}).catch(()=>{});let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(done)return;done=true;location.reload()})});</script></body></html>
