@@ -231,6 +231,15 @@ h2{font:800 22px/1.1 Archivo,system-ui,sans-serif;font-stretch:85%;margin:0 0 4p
 .htnote{font-size:13px;color:var(--mut);margin-top:10px}
 .tryrec{border:2px solid var(--ink);border-radius:12px;padding:8px 10px;margin:0 0 10px;font-size:14px}
 .tryrec b{font-size:16px}
+.lpos{padding:6px 10px 2px}.ltabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}.ltabs button{min-height:34px;font-size:13px;font-weight:700;padding:2px 10px;border:1px solid var(--line);background:transparent;color:var(--ink)}.ltabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lp{border-top:1px solid var(--line);padding:7px 0;display:grid;gap:4px}.lph{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--mut)}.lph>b{color:#fff;border-radius:6px;padding:1px 8px;font-size:15px;min-width:30px;text-align:center}.lph span b{color:var(--ink)}
+.lrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto auto;gap:4px;align-items:center}.lrow button{min-height:38px;min-width:36px;font-size:15px;font-weight:800;padding:0 6px;border:1px solid var(--line);background:transparent;color:var(--ink)}.lrow button:disabled{opacity:.3}
+.lrow .lnm{text-align:left;font-size:16px;padding:0 10px;display:flex;align-items:center;gap:6px}.lrow .lnm small{font-size:11px;font-weight:700;background:var(--yel);color:#111;border-radius:4px;padding:0 5px}.lrow.now .lnm{background:color-mix(in srgb,var(--yel) 22%,var(--bg));border-color:var(--yel)}
+.lrow .lout{font-size:12px;color:#c62828;border-color:#c6282855}.lrow.off{grid-template-columns:minmax(0,1fr) auto auto}.lrow.off .lnm{color:#d32f2f;text-decoration:line-through;font-weight:700;border:0;min-height:34px}.lrow .lin{font-size:12px}
+.lp select{justify-self:start;min-height:34px;font-size:14px;border:1px dashed var(--line);border-radius:8px;background:transparent;color:var(--ink);padding:2px 8px;max-width:100%}
+.lfoot{display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid var(--line);padding-top:8px}.lfoot input{flex:1 1 160px;min-height:38px;font-size:16px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.lfoot button{min-height:38px;font-size:13px;font-weight:700;padding:0 10px;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.lnote{font-size:12px;color:var(--mut);margin:4px 0}.lu.fold .lpos{display:none}
+
 .ppos{border-top:1px solid var(--line);padding:8px 0;display:grid;gap:6px}.pph{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pph>b{color:#fff;border-radius:6px;padding:2px 8px;font-size:14px}.pph span{font-size:13px}
 .ppl{display:flex;flex-wrap:wrap;gap:5px}.pp{min-height:40px;padding:2px 12px;font-size:15px;font-weight:700;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:9px}.pp.on{background:var(--ink);color:var(--bg)}.pp.out{text-decoration:line-through;opacity:.4}
 .ppx{min-height:32px;font-size:12px;font-weight:700;padding:2px 10px;border:1px solid var(--line);background:transparent;color:var(--ink);margin-left:auto}
@@ -364,9 +373,9 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
     <div class="luh" id="luh"><div><b id="serName">Series 1</b><span id="serSub"></span></div>
       <div class="row"><button id="h2b" aria-pressed="false">2nd half lineup</button><button id="serPrev" aria-label="Previous series">‹</button><button id="serNext">Next series ›</button></div></div>
     <button class="mini" id="luMini"></button>
-    <ul class="chips" id="chips"></ul>
-    <div class="outrow" id="outRow"></div>
-    <button class="foldb" id="posBtn">By position</button><button class="foldb" id="rotEdit">Edit rotation</button>
+    <ul class="chips" id="chips" hidden></ul>
+    <div class="outrow" id="outRow" hidden></div>
+    <div class="lpos" id="luPos"></div>
     <button class="nextbig" id="serNext2">Next series ›</button>
     <button class="foldb" id="luFold">Fold lineup ▴</button>
     <details class="upn"><summary id="upT">Up next</summary><div class="scroll"><table><tbody id="upB"></tbody></table></div>
@@ -602,7 +611,7 @@ function tryRec(){const el=$('tryRec');if(!el)return;if(S.down!=='pat'){el.hidde
  el.innerHTML=`<b>Try call: ${best===1?'Take 1':'Go for '+best}</b> <span style="color:var(--mut)">(chart · ${lab} after the TD · ${TCOL[col]}${edge})</span>${clk}<ul>${[1,2,3].map(k=>`<li class="${k===best?'best':''}">${k===1?'Take 1 (automatic, no play)':`Go for ${k} from the ${k===2?10:17}${rec(k)}`} → ${d+k>0?'up '+(d+k):d+k<0?'down '+(-(d+k)):'tied'}</li>`).join('')}</ul><div class="why">${why?why+' ':''}The chart assumes you convert 2s about 40% and 3s about 25%. <button class="chlink" data-chart="1">See the full chart</button></div>`}
 
 /* ---- out for today ---- */
-const ROSTER_X=['Emma','Naiela','Abby','Adrielle'];
+const ROSTER_X=['Emma','Naiela','Abby'];
 // editable rotation (saved on this device)
 const rotSave=()=>{try{localStorage.setItem(ROTKEY,JSON.stringify({ser:SER,x:ROSTER_X}))}catch(e){}};
 const rotEdited=()=>JSON.stringify(SERK.map(k=>SER[k]))!==JSON.stringify(SERK.map(k=>SER_DEF[k]));
@@ -610,6 +619,25 @@ let rotSer='S1';
 const toBlocks=a=>{const o=[];a.forEach(x=>{const l=o.at(-1);if(l&&l.n===x)l.k++;else o.push({n:x,k:1})});return o};
 const fromBlocks=b=>b.flatMap(x=>Array(x.k).fill(x.n));
 
+
+let luSer=null;
+function luPosUI(){const el=$('luPos');if(!el)return;const cur=curSer(),es=luSer&&SERK.includes(luSer)?luSer:cur,live=es===cur,out=S.out||[];S.force=S.force||{};
+ const ap=allPlayers();
+ let h=`<div class="ltabs" role="tablist">${SERK.map(k=>`<button data-lser="${k}" aria-pressed="${k===es}">${k==='3s'?'3s':'S'+k[1]}${k===cur?' •':''}</button>`).join('')}</div>`;
+ if(!live)h+=`<p class="lnote">Editing ${es==='3s'?'the 3s':'Series '+es[1]}. The game is on ${cur==='3s'?'the 3s':'Series '+cur[1]} (•).</p>`;
+ h+=POS7.map(p=>{const b=toBlocks(slotArr0(es,p)),now=live?who(es,p,0):null,nxt=live?who(es,p,1):null,act=b.map((x,i)=>({...x,i})).filter(x=>!out.includes(x.n)),off=b.map((x,i)=>({...x,i})).filter(x=>out.includes(x.n));
+  const rule=act.length>1?ruleOf(es,p):'every snap',fz=live&&S.force[p];
+  const row=x=>`<div class="lrow${x.n===now?' now':''}"><button class="lnm" data-lin="${p}|${esc(x.n)}"${live?'':' disabled'}>${esc(x.n)}${x.n===now?`<small>${fz===x.n?'sub in':'in now'}</small>`:''}</button>
+   <span class="rk"><button data-lra="dec|${p}|${x.i}" aria-label="Fewer plays"${x.k<2?' disabled':''}>−</button><b>${x.k}</b><button data-lra="inc|${p}|${x.i}" aria-label="More plays"${x.k>5?' disabled':''}>+</button></span>
+   <button data-lra="up|${p}|${x.i}" aria-label="Move up"${x.i?'':' disabled'}>↑</button><button class="lout" data-lout="${esc(x.n)}">Out</button><button data-lra="del|${p}|${x.i}" aria-label="Remove from ${p}"${b.length>1?'':' disabled'}>✕</button></div>`;
+  const orow=x=>`<div class="lrow off"><span class="lnm">${esc(x.n)}</span><button class="lin" data-lout="${esc(x.n)}">Back in</button><button data-lra="del|${p}|${x.i}" aria-label="Remove from ${p}"${b.length>1?'':' disabled'}>✕</button></div>`;
+  const have=new Set(b.map(x=>x.n));
+  return`<section class="lp"><div class="lph"><b style="background:${COL[p]}">${p}</b><span>${esc(rule)}${live&&act.length>1?' · next: <b>'+esc(nxt)+'</b>':''}</span>${fz&&!have.has(fz)?`<span class="subm">${esc(fz)} sub in</span>`:''}</div>
+  ${act.map(row).join('')}${off.map(orow).join('')}${!act.length&&live?`<p class="lnote">Everyone here is out, so ${esc(now)} stays in.</p>`:''}
+  <select data-ladd="${p}" aria-label="Add a girl to ${p}"><option value="">+ Add a girl to ${p}…</option>${ap.filter(x=>!have.has(x)).map(x=>`<option>${esc(x)}</option>`).join('')}</select></section>`}).join('');
+ h+=`<div class="lfoot"><input id="rotNew" placeholder="New player's name" maxlength="20"><button data-lra="new|-|0">Add to roster</button><button data-lra="reset1|-|0">Reset ${es==='3s'?'the 3s':'Series '+es[1]} to the sheet</button></div>
+ <p class="lnote">Number = plays in a row before the next girl. ↑ = goes in first. Out = inactive for the whole game: she drops to the bottom, red, and the rotation skips her. Tap a name to sub her in right now. Changes save on this device.</p>`;
+ el.innerHTML=h}
 function posDraw(){const n=curSer(),out=S.out||[],ap=allPlayers();S.force=S.force||{};
  const cnt=p=>{const m={};SERK.forEach(k=>slotArr0(k,p).forEach(x=>m[x]=(m[x]||0)+1));return Object.keys(m).sort((a,b)=>m[b]-m[a]||a.localeCompare(b))};
  const busy={};POS7.forEach(q=>busy[who(n,q,0)]=q);
@@ -699,7 +727,7 @@ function lineupUI(){const n=curSer(),nx=serAt(S.half,S.si[S.half-1]+1),POS=['QB'
  const open=S.sp===0||S.luPin;$('lu').classList.toggle('fold',!open);$('luFold').hidden=S.sp===0;
  const rotP=['X','Y','Z','F'].filter(p=>new Set(slotArr(n,p)).size>1);
  $('luMini').innerHTML=(rotP.length?rotP.map(p=>`<b style="color:${COL[p]}">${p}</b> ${esc(who(n,p,0))}`).join(' · '):'Same lineup all series')+'<span>full list ▾</span>';
- outUI();
+ outUI();luPosUI();
  $('serNext2').textContent=`Next series › ${nx==='3s'?'3s':'Series '+nx.slice(1)}`;
  $('upT').textContent=`Up next: ${nx==='3s'?'3s':nx} · ${kind(nx)}`;
  $('upB').innerHTML=POS.map(p=>{const a=[...new Set(slotArr(nx,p))];return`<tr><td><b style="color:${COL[p]}">${p}</b></td><td>${esc(a.join(' / '))}${a.length>1?` <span class="note">${ruleOf(nx,p)}</span>`:''}</td></tr>`}).join('');
@@ -858,7 +886,7 @@ function log(r,yd){if(!sel)return;prevShown=new Set(curShown);const ons=S.onside
   else if(S.spot<ltg0){if(was<4){S.down=was+1;autoZone()}else{rec.note='Turnover on downs';newDrive(5);endSeries()}}}
  sel=null;selPts=null;endAt=null;postSnap(rec,ons);render();window.scrollTo({top:0,behavior:'smooth'})}
 
-document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.rn){const[p,i]=t.dataset.rn.split('|');const b=toBlocks(slotArr0(rotSer,p));b[+i].n=t.value;SER[rotSer][p]=fromBlocks(b);rotSave();rotDraw();render()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.ladd&&t.value){const es=luSer&&SERK.includes(luSer)?luSer:curSer(),p=t.dataset.ladd,b=toBlocks(slotArr0(es,p));b.push({n:t.value,k:b[0]?b[0].k:1});SER[es][p]=fromBlocks(b);rotSave();render();return}if(t.dataset&&t.dataset.rn){const[p,i]=t.dataset.rn.split('|');const b=toBlocks(slotArr0(rotSer,p));b[+i].n=t.value;SER[rotSer][p]=fromBlocks(b);rotSave();rotDraw();render()}});
 let ydBuf='';
 const ydUI=()=>{$('ydV').textContent=ydBuf===''?'–':ydBuf;$('ydG').textContent='+ Gain'+(ydBuf?' '+ydBuf:'');$('ydL').textContent='− Loss'+(ydBuf?' '+ydBuf:'')};
 const ydOpen=()=>{ydBuf='';$('ydS').textContent=`${ddOf(S.down,S.spot,S.ltg)} · ${spotTxt(S.spot)}. Type the yards, then Gain or Loss.`;$('ydT').textContent=sel===99?'Off script':sel===98?'Kneel down':sel+' '+P[sel][0];ydUI();$('ydOv').hidden=false};
@@ -883,6 +911,10 @@ document.addEventListener('click',e=>{
  else if(b.id==='htBtn'){htScope='half';$('htOv').hidden=false;htDraw()}
  else if(b.id==='chBtn'||d.chart){$('chOv').hidden=false;chartDraw()}
  else if(b.id==='chClose'){$('chOv').hidden=true}
+ else if(d.lser){luSer=d.lser===curSer()?null:d.lser;render()}
+ else if(d.lra){const[a,p,i]=d.lra.split('|');rotSer=luSer&&SERK.includes(luSer)?luSer:curSer();rotAct(a,p,i)}
+ else if(d.lout){push2();const o=S.out=S.out||[],k=o.indexOf(d.lout);if(k>=0)o.splice(k,1);else{o.push(d.lout);Object.keys(S.force||{}).forEach(q=>{if(S.force[q]===d.lout)delete S.force[q]})}render()}
+ else if(d.lin){const[p,x]=d.lin.split('|');S.force=S.force||{};push2();if(S.force[p]===x)delete S.force[p];else if(who(curSer(),p,0)!==x)S.force[p]=x;render()}
  else if(b.id==='posBtn'){$('posOv').hidden=false;posDraw()}
  else if(b.id==='posClose'){$('posOv').hidden=true}
  else if(d.force!==undefined){const[p,x]=d.force.split('|');S.force=S.force||{};push2();if(x)S.force[p]=x;else delete S.force[p];posDraw();render()}
@@ -989,5 +1021,5 @@ render();drawGames();cloudShow();
 }
 </script>
 
-<div style="text-align:center;font:12px system-ui,sans-serif;color:#8a94a8;padding:10px 0 calc(20px + env(safe-area-inset-bottom,0px))">App version: Dec 30, 6:00 PM</div>
+<div style="text-align:center;font:12px system-ui,sans-serif;color:#8a94a8;padding:10px 0 calc(20px + env(safe-area-inset-bottom,0px))">App version: Dec 30, 7:05 PM</div>
 <script>if('serviceWorker' in navigator)window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update().catch(()=>{})}).catch(()=>{});let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(done)return;done=true;location.reload()})});</script></body></html>
