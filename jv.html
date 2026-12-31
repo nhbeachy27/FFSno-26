@@ -231,7 +231,11 @@ h2{font:800 22px/1.1 Archivo,system-ui,sans-serif;font-stretch:85%;margin:0 0 4p
 .htnote{font-size:13px;color:var(--mut);margin-top:10px}
 .tryrec{border:2px solid var(--ink);border-radius:12px;padding:8px 10px;margin:0 0 10px;font-size:14px}
 .tryrec b{font-size:16px}
-.lpos{padding:6px 10px 2px}.ltabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}.ltabs button{min-height:34px;font-size:13px;font-weight:700;padding:2px 10px;border:1px solid var(--line);background:transparent;color:var(--ink)}.ltabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lpos{padding:6px 10px 2px}
+.lc{display:grid;gap:3px}.lcr{display:flex;align-items:center;gap:6px;min-height:30px}.lcr>b{flex:none;color:#fff;border-radius:6px;font-size:13px;min-width:30px;text-align:center;padding:2px 4px}
+.lcn{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.lcc{min-height:28px;padding:0 9px;font-size:13.5px;font-weight:700;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px}.lcc.now{background:var(--yel);border-color:var(--yel);color:#111}
+.lco{color:#d32f2f;font-weight:700;font-size:13px;padding:0 4px}.ledit{width:100%;min-height:36px;margin:6px 0 2px;font-size:13px;font-weight:700;border:1px dashed var(--line);background:transparent;color:var(--ink)}
+.ltabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}.ltabs button{min-height:34px;font-size:13px;font-weight:700;padding:2px 10px;border:1px solid var(--line);background:transparent;color:var(--ink)}.ltabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .lp{border-top:1px solid var(--line);padding:7px 0;display:grid;gap:4px}.lph{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--mut)}.lph>b{color:#fff;border-radius:6px;padding:1px 8px;font-size:15px;min-width:30px;text-align:center}.lph span b{color:var(--ink)}
 .lrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto auto;gap:4px;align-items:center}.lrow button{min-height:38px;min-width:36px;font-size:15px;font-weight:800;padding:0 6px;border:1px solid var(--line);background:transparent;color:var(--ink)}.lrow button:disabled{opacity:.3}
 .lrow .lnm{text-align:left;font-size:16px;padding:0 10px;display:flex;align-items:center;gap:6px}.lrow .lnm small{font-size:11px;font-weight:700;background:var(--yel);color:#111;border-radius:4px;padding:0 5px}.lrow.now .lnm{background:color-mix(in srgb,var(--yel) 22%,var(--bg));border-color:var(--yel)}
@@ -369,6 +373,11 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 <main class="wrap g">
 <section>
   <div class="endmsg" id="endMsg" hidden></div>
+  <h2 id="sitT">1st down · normal</h2>
+  <p class="sub" id="sitN"></p>
+  <div class="tryrec" id="tryRec" hidden></div>
+  <div class="cards" id="cards"></div>
+  <div id="prev"></div>
   <div class="lu" id="lu">
     <div class="luh" id="luh"><div><b id="serName">Series 1</b><span id="serSub"></span></div>
       <div class="row"><button id="h2b" aria-pressed="false">2nd half lineup</button><button id="serPrev" aria-label="Previous series">‹</button><button id="serNext">Next series ›</button></div></div>
@@ -376,17 +385,12 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
     <ul class="chips" id="chips" hidden></ul>
     <div class="outrow" id="outRow" hidden></div>
     <div class="lpos" id="luPos"></div>
-    <button class="nextbig" id="serNext2">Next series ›</button>
-    <button class="foldb" id="luFold">Fold lineup ▴</button>
+    <button class="nextbig" id="serNext2" hidden>Next series ›</button>
+    <button class="foldb" id="luFold" hidden>Fold lineup ▴</button>
     <details class="upn"><summary id="upT">Up next</summary><div class="scroll"><table><tbody id="upB"></tbody></table></div>
       <label class="note row" style="gap:6px;margin-top:8px"><input type="checkbox" id="skip3"> Under 10 min left in H2: skip the 3s</label>
       <p class="note">Tap a name above to fix who is actually in. Highlighted name is in this snap. Tap a row if someone else actually went in.</p></details>
   </div>
-  <h2 id="sitT">1st down · normal</h2>
-  <p class="sub" id="sitN"></p>
-  <div class="tryrec" id="tryRec" hidden></div>
-  <div class="cards" id="cards"></div>
-  <div id="prev"></div>
   <div class="lab">All plays</div>
   <div class="all" id="all"></div>
   <p class="note" style="margin-top:10px">Tap a call, type the yards on the keypad, then Gain or Loss (or Inc / 0, Score, Turnover). Down, distance, red zone and goal line update on their own; reach the next zone (Ours → Midfield → Theirs) and it's a 1st down. Use −5 −1 +1 +5 to match the officials' spot. A score goes to the try with the 1-2-3 chart's call. A turnover or the try starts the next drive at your 5.</p>
@@ -620,10 +624,11 @@ const toBlocks=a=>{const o=[];a.forEach(x=>{const l=o.at(-1);if(l&&l.n===x)l.k++
 const fromBlocks=b=>b.flatMap(x=>Array(x.k).fill(x.n));
 
 
-let luSer=null;
+let luSer=null,luEdit=false;
 function luPosUI(){const el=$('luPos');if(!el)return;const cur=curSer(),es=luSer&&SERK.includes(luSer)?luSer:cur,live=es===cur,out=S.out||[];S.force=S.force||{};
  const ap=allPlayers();
- let h=`<div class="ltabs" role="tablist">${SERK.map(k=>`<button data-lser="${k}" aria-pressed="${k===es}">${k==='3s'?'3s':'S'+k[1]}${k===cur?' •':''}</button>`).join('')}</div>`;
+ if(!luEdit&&live){el.innerHTML=`<div class="lc">${POS7.map(p=>{const b=[...new Set(slotArr0(es,p))],now=who(es,p,0),act=b.filter(x=>!out.includes(x)),off=b.filter(x=>out.includes(x)),fz=S.force[p];const names=(fz&&!b.includes(fz)?[fz,...act]:act);return`<div class="lcr"><b style="background:${COL[p]}">${p}</b><span class="lcn">${names.map(x=>`<button class="lcc${x===now?' now':''}" data-lin="${p}|${esc(x)}">${esc(x)}</button>`).join('')}${off.map(x=>`<s class="lco">${esc(x)}</s>`).join('')}</span></div>`}).join('')}</div><button class="ledit" data-ledit="1">Edit rotation · mark out</button>`;return}
+ let h=`${live?'<button class="ledit" data-ledit="0">Done editing</button>':''}<div class="ltabs" role="tablist">${SERK.map(k=>`<button data-lser="${k}" aria-pressed="${k===es}">${k==='3s'?'3s':'S'+k[1]}${k===cur?' •':''}</button>`).join('')}</div>`;
  if(!live)h+=`<p class="lnote">Editing ${es==='3s'?'the 3s':'Series '+es[1]}. The game is on ${cur==='3s'?'the 3s':'Series '+cur[1]} (•).</p>`;
  h+=POS7.map(p=>{const b=toBlocks(slotArr0(es,p)),now=live?who(es,p,0):null,nxt=live?who(es,p,1):null,act=b.map((x,i)=>({...x,i})).filter(x=>!out.includes(x.n)),off=b.map((x,i)=>({...x,i})).filter(x=>out.includes(x.n));
   const rule=act.length>1?ruleOf(es,p):'every snap',fz=live&&S.force[p];
@@ -724,7 +729,7 @@ function lineupUI(){const n=curSer(),nx=serAt(S.half,S.si[S.half-1]+1),POS=['QB'
  $('chips').innerHTML=POS.map(p=>{const a=[...new Set(slotArr(n,p))],now=who(n,p,0),nxt=who(n,p,1),rot=a.length>1;
   const fz=S.force&&S.force[p];const names=fz?`<b>${esc(fz)}</b> <em class="subm">sub in</em>`:a.map(x=>rot&&x===now?`<b>${esc(x)}</b>`:rot?`<span>${esc(x)}</span>`:esc(x)).join(rot?' / ':'');
   return`<li><button class="chip" data-slot="${p}"><i style="background:${COL[p]}">${p}</i><span class="ns">${names}</span><small>${rot?ruleOf(n,p)+'<br>next: '+esc(nxt):''}</small></button></li>`}).join('');
- const open=S.sp===0||S.luPin;$('lu').classList.toggle('fold',!open);$('luFold').hidden=S.sp===0;
+ const open=true;$('lu').classList.toggle('fold',!open);$('luFold').hidden=S.sp===0;
  const rotP=['X','Y','Z','F'].filter(p=>new Set(slotArr(n,p)).size>1);
  $('luMini').innerHTML=(rotP.length?rotP.map(p=>`<b style="color:${COL[p]}">${p}</b> ${esc(who(n,p,0))}`).join(' · '):'Same lineup all series')+'<span>full list ▾</span>';
  outUI();luPosUI();
@@ -911,6 +916,7 @@ document.addEventListener('click',e=>{
  else if(b.id==='htBtn'){htScope='half';$('htOv').hidden=false;htDraw()}
  else if(b.id==='chBtn'||d.chart){$('chOv').hidden=false;chartDraw()}
  else if(b.id==='chClose'){$('chOv').hidden=true}
+ else if(d.ledit!==undefined){luEdit=d.ledit==='1';if(!luEdit)luSer=null;render()}
  else if(d.lser){luSer=d.lser===curSer()?null:d.lser;render()}
  else if(d.lra){const[a,p,i]=d.lra.split('|');rotSer=luSer&&SERK.includes(luSer)?luSer:curSer();rotAct(a,p,i)}
  else if(d.lout){push2();const o=S.out=S.out||[],k=o.indexOf(d.lout);if(k>=0)o.splice(k,1);else{o.push(d.lout);Object.keys(S.force||{}).forEach(q=>{if(S.force[q]===d.lout)delete S.force[q]})}render()}
@@ -1021,5 +1027,5 @@ render();drawGames();cloudShow();
 }
 </script>
 
-<div style="text-align:center;font:12px system-ui,sans-serif;color:#8a94a8;padding:10px 0 calc(20px + env(safe-area-inset-bottom,0px))">App version: Dec 30, 7:05 PM</div>
+<div style="text-align:center;font:12px system-ui,sans-serif;color:#8a94a8;padding:10px 0 calc(20px + env(safe-area-inset-bottom,0px))">App version: Dec 30, 9:57 PM</div>
 <script>if('serviceWorker' in navigator)window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update().catch(()=>{})}).catch(()=>{});let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(done)return;done=true;location.reload()})});</script></body></html>
