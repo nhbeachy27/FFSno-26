@@ -231,6 +231,11 @@ h2{font:800 22px/1.1 Archivo,system-ui,sans-serif;font-stretch:85%;margin:0 0 4p
 .htnote{font-size:13px;color:var(--mut);margin-top:10px}
 .tryrec{border:2px solid var(--ink);border-radius:12px;padding:8px 10px;margin:0 0 10px;font-size:14px}
 .tryrec b{font-size:16px}
+.ppos{border-top:1px solid var(--line);padding:8px 0;display:grid;gap:6px}.pph{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pph>b{color:#fff;border-radius:6px;padding:2px 8px;font-size:14px}.pph span{font-size:13px}
+.ppl{display:flex;flex-wrap:wrap;gap:5px}.pp{min-height:40px;padding:2px 12px;font-size:15px;font-weight:700;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:9px}.pp.on{background:var(--ink);color:var(--bg)}.pp.out{text-decoration:line-through;opacity:.4}
+.ppx{min-height:32px;font-size:12px;font-weight:700;padding:2px 10px;border:1px solid var(--line);background:transparent;color:var(--ink);margin-left:auto}
+.ppos details summary{font-size:12px;color:var(--mut);cursor:pointer;padding:2px 0}.ppos details .ppl{margin-top:5px}.ppb{font-weight:500;font-size:11px;opacity:.7}.subm{font-style:normal;font-size:11px;background:#f5c518;color:#111;border-radius:4px;padding:0 4px;margin-left:4px}
+
 .rtabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}.rtabs button{min-height:36px;font-size:13px;font-weight:700;padding:2px 10px;border:1px solid var(--line);background:transparent;color:var(--ink)}.rtabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .rpos{border-top:1px solid var(--line);padding:8px 0;display:grid;gap:5px}.rph{display:flex;align-items:baseline;gap:8px}.rph b{font-size:16px;min-width:28px}.rph span{font-size:12px;color:var(--mut)}
 .rblk{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:4px;align-items:center}.rblk select{min-height:40px;font-size:16px;padding:2px 6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
@@ -361,7 +366,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
     <button class="mini" id="luMini"></button>
     <ul class="chips" id="chips"></ul>
     <div class="outrow" id="outRow"></div>
-    <button class="foldb" id="rotEdit">Edit rotation</button>
+    <button class="foldb" id="posBtn">By position</button><button class="foldb" id="rotEdit">Edit rotation</button>
     <button class="nextbig" id="serNext2">Next series ›</button>
     <button class="foldb" id="luFold">Fold lineup ▴</button>
     <details class="upn"><summary id="upT">Up next</summary><div class="scroll"><table><tbody id="upB"></tbody></table></div>
@@ -406,6 +411,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 </div></div>
 <div class="htov" id="chOv" hidden><div class="htin"><div class="hth"><b>Go for 1, 2, or 3</b><button id="chClose">Close</button></div><div id="chBody"></div></div></div>
 <div class="htov" id="rotOv" hidden><div class="htin"><div class="hth"><b>Edit rotation</b><button id="rotClose">Done</button></div><div id="rotBody"></div></div></div>
+<div class="htov" id="posOv" hidden><div class="htin"><div class="hth"><b>Players by position</b><button id="posClose">Done</button></div><div id="posBody"></div></div></div>
 <div class="htov" id="htOv" hidden><div class="htin"><div class="hth"><b>Halftime report</b><span class="seg" id="htSc"><button data-hs="half">This half</button><button data-hs="game">Whole game</button></span><button id="htClose">Close</button></div><div id="htBody"></div></div></div>
 <div class="resbar g"><div class="rin">
   <div class="rtop"><span class="cloud" id="cloud">Connecting</span><div class="rsel" id="rsel">Pick a call</div><button id="flag" class="flagb">Flag</button><button id="punt" class="puntb">Punt</button><button id="undo">↶ Undo</button></div>
@@ -603,6 +609,15 @@ const rotEdited=()=>JSON.stringify(SERK.map(k=>SER[k]))!==JSON.stringify(SERK.ma
 let rotSer='S1';
 const toBlocks=a=>{const o=[];a.forEach(x=>{const l=o.at(-1);if(l&&l.n===x)l.k++;else o.push({n:x,k:1})});return o};
 const fromBlocks=b=>b.flatMap(x=>Array(x.k).fill(x.n));
+
+function posDraw(){const n=curSer(),out=S.out||[],ap=allPlayers();S.force=S.force||{};
+ const cnt=p=>{const m={};SERK.forEach(k=>slotArr0(k,p).forEach(x=>m[x]=(m[x]||0)+1));return Object.keys(m).sort((a,b)=>m[b]-m[a]||a.localeCompare(b))};
+ const busy={};POS7.forEach(q=>busy[who(n,q,0)]=q);
+ const btn=(p,x,now)=>`<button class="pp${x===now?' on':''}${out.includes(x)?' out':''}" data-force="${p}|${esc(x)}"${out.includes(x)?' disabled':''}>${esc(x)}${busy[x]&&busy[x]!==p?`<small class="ppb"> in at ${busy[x]}</small>`:''}</button>`;
+ $('posBody').innerHTML=`<p class="htnote" style="margin-top:0">${n==='3s'?'The 3s':'Series '+n[1]} · tap a girl to put her in at that spot. She stays in until you tap <b>Back to rotation</b> or the series ends. Girls marked out are crossed off; "in at" means she's already on the field somewhere else.</p>`+POS7.map(p=>{const now=who(n,p,0),main=cnt(p),rest=ap.filter(x=>!main.includes(x));const fz=S.force[p];
+  return`<div class="ppos"><div class="pph"><b style="background:${COL[p]||'#334155'}">${p}</b><span>In now: <b>${esc(now)}</b>${fz?' (sub)':''}</span>${fz?`<button class="ppx" data-force="${p}|">Back to rotation</button>`:''}</div>
+  <div class="ppl">${main.map(x=>btn(p,x,now)).join('')}</div>
+  <details><summary>Anyone else (${rest.length})</summary><div class="ppl">${rest.map(x=>btn(p,x,now)).join('')}</div></details></div>`}).join('')}
 function rotDraw(){const k=rotSer,ap=allPlayers();
  const opts=v=>ap.map(n=>`<option${n===v?' selected':''}>${esc(n)}</option>`).join('');
  $('rotBody').innerHTML=`<div class="rtabs">${SERK.map(x=>`<button data-rs="${x}" aria-pressed="${x===k}">${x==='3s'?'3s':'Series '+x[1]}</button>`).join('')}</div>
@@ -671,15 +686,15 @@ const curSer=()=>serAt(S.half,S.si[S.half-1]);
 const kind=n=>n==='3s'?'3rd string · H2 series 1–2':['S1','S3','S5'].includes(n)?'starters':'2nds';
 const slotArr0=(n,p)=>p==='QB'?(SER[n].QB||['Teagan']):p==='F'?(SER[n].F||FROT):SER[n][p];
 const slotArr=(n,p)=>{const a=slotArr0(n,p),f=a.filter(x=>!(S.out||[]).includes(x));return f.length?f:a};
-const who=(n,p,k)=>{const a=slotArr(n,p),base=p==='F'&&!SER[n].F?S.fr:S.sp;return a[(base+k+(S.off[p]||0))%a.length]};
-function endSeries(){S.si[S.half-1]++;S.sp=0;S.off={};S.luPin=false;newFlag=1}
+const who=(n,p,k)=>{if(!k&&S.force&&S.force[p]&&n===curSer())return S.force[p];const a=slotArr(n,p),base=p==='F'&&!SER[n].F?S.fr:S.sp;return a[(base+k+(S.off[p]||0))%a.length]};
+function endSeries(){S.si[S.half-1]++;S.sp=0;S.off={};S.force={};S.luPin=false;newFlag=1}
 function lineupUI(){const n=curSer(),nx=serAt(S.half,S.si[S.half-1]+1),POS=['QB','C','X','H','Y','Z','F'];
  $('serName').innerHTML=(n==='3s'?'3s':'Series '+n.slice(1))+(['S1','S3','S5'].includes(n)?' <span class="st">★</span>':'');
  $('serSub').textContent=`${kind(n)} · H${S.half} · snap ${S.sp+1} of this series`;
  $('serPrev').disabled=S.si[S.half-1]<=0;
  $('h2b').setAttribute('aria-pressed',S.half===2);$('h2b').textContent=S.half===2?'2nd half ✓ · back to H1':'2nd half lineup';
  $('chips').innerHTML=POS.map(p=>{const a=[...new Set(slotArr(n,p))],now=who(n,p,0),nxt=who(n,p,1),rot=a.length>1;
-  const names=a.map(x=>rot&&x===now?`<b>${esc(x)}</b>`:rot?`<span>${esc(x)}</span>`:esc(x)).join(rot?' / ':'');
+  const fz=S.force&&S.force[p];const names=fz?`<b>${esc(fz)}</b> <em class="subm">sub in</em>`:a.map(x=>rot&&x===now?`<b>${esc(x)}</b>`:rot?`<span>${esc(x)}</span>`:esc(x)).join(rot?' / ':'');
   return`<li><button class="chip" data-slot="${p}"><i style="background:${COL[p]}">${p}</i><span class="ns">${names}</span><small>${rot?ruleOf(n,p)+'<br>next: '+esc(nxt):''}</small></button></li>`}).join('');
  const open=S.sp===0||S.luPin;$('lu').classList.toggle('fold',!open);$('luFold').hidden=S.sp===0;
  const rotP=['X','Y','Z','F'].filter(p=>new Set(slotArr(n,p)).size>1);
@@ -868,6 +883,9 @@ document.addEventListener('click',e=>{
  else if(b.id==='htBtn'){htScope='half';$('htOv').hidden=false;htDraw()}
  else if(b.id==='chBtn'||d.chart){$('chOv').hidden=false;chartDraw()}
  else if(b.id==='chClose'){$('chOv').hidden=true}
+ else if(b.id==='posBtn'){$('posOv').hidden=false;posDraw()}
+ else if(b.id==='posClose'){$('posOv').hidden=true}
+ else if(d.force!==undefined){const[p,x]=d.force.split('|');S.force=S.force||{};push2();if(x)S.force[p]=x;else delete S.force[p];posDraw();render()}
  else if(b.id==='rotEdit'){rotSer=/^S[1-5]$|^3s$/.test(curSer())?curSer():'S1';$('rotOv').hidden=false;rotDraw()}
  else if(b.id==='rotClose'){$('rotOv').hidden=true}
  else if(d.rs){rotSer=d.rs;rotDraw()}
@@ -971,5 +989,5 @@ render();drawGames();cloudShow();
 }
 </script>
 
-<div style="text-align:center;font:12px system-ui,sans-serif;color:#8a94a8;padding:10px 0 calc(20px + env(safe-area-inset-bottom,0px))">App version: Dec 30, 5:55 PM</div>
+<div style="text-align:center;font:12px system-ui,sans-serif;color:#8a94a8;padding:10px 0 calc(20px + env(safe-area-inset-bottom,0px))">App version: Dec 30, 6:00 PM</div>
 <script>if('serviceWorker' in navigator)window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update().catch(()=>{})}).catch(()=>{});let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(done)return;done=true;location.reload()})});</script></body></html>
