@@ -95,6 +95,7 @@ h2{font:800 22px/1.1 Archivo,system-ui,sans-serif;font-stretch:85%;margin:0 0 4p
 .card{padding:7px;gap:2px 6px;border-radius:10px;align-items:center}
 .card .num{grid-row:auto;font-size:30px}
 .card .nm{font-size:13px;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .pnote{display:block;font-size:11.5px;line-height:1.2;color:var(--mut);margin-top:2px}
 .card .nm .tag{font-size:9px;padding:2px 4px;margin-right:3px}
 .card .why,.card .script{grid-column:1/-1;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .script{white-space:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
@@ -120,13 +121,13 @@ h2{font:800 22px/1.1 Archivo,system-ui,sans-serif;font-stretch:85%;margin:0 0 4p
 .prev .dg{max-width:560px}
 .script{color:var(--red);font-weight:800;font-size:12px}
 .tag{display:inline-block;font:800 11px/1 Archivo,system-ui,sans-serif;padding:3px 6px;border-radius:5px;color:#fff;vertical-align:2px;margin-right:6px}
-.t-RUN{background:var(--run)}.t-PASS{background:var(--pass)}.t-P-A{background:#d9600b}.t-RPO{background:#a3260b}.t-OS{background:#475569}
+.t-RUN{background:var(--run)}.t-PASS{background:var(--pass)}.t-P-A{background:#d9600b}.t-RPO{background:#a3260b}.t-OS{background:#475569}.t-SCR{background:#e0b000;color:#111!important}
 .lab{font-weight:700;font-size:14px;margin:18px 0 8px}
 .all{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
 .all button{font:800 22px/1 Archivo,system-ui,sans-serif;font-stretch:75%;padding:6px 2px;border-bottom-width:4px;min-height:52px}
 .all button small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:600 10.5px/1.15 Archivo,system-ui,sans-serif;font-stretch:100%;color:var(--mut);margin-top:3px;min-height:2.3em}
 .all button[aria-pressed=true] small{color:#0c1324}
-.all button.RUN{background:#0a7d3b}.all button.PASS{background:#1d4ed8}.all button.P-A{background:#d9600b}.all button.RPO{background:#a3260b}.all button.OS{background:#334155;grid-column:span 2}
+.all button.RUN{background:#0a7d3b}.all button.PASS{background:#1d4ed8}.all button.P-A{background:#d9600b}.all button.RPO{background:#a3260b}.all button.OS{background:#334155;grid-column:span 2}.all button.SCR{background:#d4a500;color:#111!important}
 .all button.RUN,.all button.PASS,.all button.P-A,.all button.RPO,.all button.OS{color:#fff;border:2px solid transparent}
 .all button small{color:#ffffffd9!important}
 .all button[aria-pressed=true]{background:var(--yel)!important;color:#0c1324!important;border-color:var(--ink)!important}
@@ -347,7 +348,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
   <div class="segs">
     <div class="seg" id="pat" aria-label="Try" hidden><button data-v="auto">Take 1 · automatic</button></div>
     <div class="seg" id="zone" aria-label="Where on the field"><button data-v="field">Field</button><button data-v="red">Red zone</button><button data-v="goal">Goal line</button></div>
-    <div class="seg" id="cov" aria-label="Defense look"><button data-v="c2">Cov 2</button><button data-v="man">Man</button><button data-v="?">?</button></div>
+    <div class="seg" id="cov" aria-label="Defense look"><button data-v="c2">Zone</button><button data-v="man">Man</button><button data-v="pr">Pressure</button><button data-v="?">?</button></div>
   </div></div>
 </div></div>
 
@@ -421,27 +422,31 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 
 <script>
 {
-const P={10:["Early Right FIQ Browns Run Roger", "RUN"],11:["Early Left FIQ Browns Run Louie", "RUN"],12:["Early Right FIQ Browns Reverse Run Louie", "RUN"],13:["Early Left FIQ Browns Reverse Run Roger", "RUN"],14:["Early Right FIQ Browns Pass Roger", "P-A"],15:["Early Left FIQ Browns Pass Louie", "P-A"],16:["Early Right FIQ Oilers H Run Louie", "RUN"],17:["Early Left FIQ Oilers H Run Roger", "RUN"],18:["Early Right FIQ Oilers F Run Roger", "RUN"],19:["Early Left FIQ Oilers F Run Louie", "RUN"],20:["Early Right FIQ Oilers Pass Roger", "P-A"],21:["Early Left FIQ Oilers Pass Louie", "P-A"],22:["Early Right FIQ Oilers F Pass Roger", "P-A"],23:["Early Left FIQ Oilers F Pass Louie", "P-A"],24:["Early Right FIQ Giants Pass Roger", "PASS"],25:["Early Left FIQ Giants Pass Louie", "PASS"],26:["Dot Right Rodeo Roger", "PASS"],27:["Dot Left Lasso Louie", "PASS"],28:["Dot Right Smash Roger", "PASS"],29:["Dot Left Smash Louie", "PASS"],30:["Dot Right Stack Oilers H Run Roger", "RUN"],31:["Dot Left Stack Oilers H Run Louie", "RUN"],32:["Dot Right Stack Oilers Pass Louie", "RPO"],33:["Dot Left Stack Oilers Pass Roger", "RPO"],34:["Dot Right Scissors", "PASS"],35:["Dot Left Scissors", "PASS"],36:["Trips Right ZIQ Bronco Z Run Louie", "RUN"],37:["Trips Left XIQ Bronco X Run Roger", "RUN"],38:["Trips Right ZIQ Bear F Run Louie", "RUN"],39:["Trips Left XIQ Bear F Run Roger", "RUN"],40:["Trips Right All Stick Roger", "PASS"],41:["Trips Left All Stick Louie", "PASS"],42:["Trips Right H Stick Roger", "PASS"],43:["Trips Left H Stick Louie", "PASS"],44:["Trips Right FIQ F Screen", "PASS"],45:["Trips Left FIQ F Screen", "PASS"],46:["Trips Right FIQ Z Quick Screen", "PASS"],47:["Trips Left FIQ X Quick Screen", "PASS"],48:["Trips Right F Quick Screen", "PASS"],49:["Trips Left F Quick Screen", "PASS"],50:["Trips Right Bunch Panther Fade", "PASS"],51:["Trips Left Bunch Panther Fade", "PASS"],52:["Trips Right Bunch Panther Swivel", "PASS"],53:["Trips Left Bunch Panther Swivel", "PASS"]};
+const P={"10": ["Dot Left SQ HIQ Hawks", "P-A"], "11": ["Dot Left SQ HIQ Hawks F Run Roger", "RUN"], "12": ["Dot Left SQ HIQ Hawks H Run Louie", "RUN"], "13": ["Dot Right SQ HIQ Hawks", "P-A"], "14": ["Dot Right SQ HIQ Hawks F Run Louie", "RUN"], "15": ["Dot Right SQ HIQ Hawks H Run Roger", "RUN"], "16": ["Dot Left Rodeo", "PASS"], "17": ["Trips Right Rodeo", "PASS"], "18": ["Dot Right Lasso", "PASS"], "19": ["Trips Left Lasso", "PASS"], "20": ["Dot Left Astro", "PASS"], "21": ["Dot Left Astro QB Return Option", "PASS"], "22": ["Dot Right Astro", "PASS"], "23": ["Dot Right Astro QB Return", "PASS"], "24": ["Trips Left Astro F Run Roger", "RUN"], "25": ["Trips Left Astro Pressure", "PASS"], "26": ["Trips Right Astro F Run Louie", "RUN"], "27": ["Trips Right Astro Pressure", "PASS"], "28": ["Dot Left Aggie", "PASS"], "29": ["Dot Right Aggie", "PASS"], "30": ["Early Left FIQ Browns", "P-A"], "31": ["Early Left FIQ Browns F Run Louie", "RUN"], "32": ["Early Left FIQ Browns X Reverse Roger", "RUN"], "33": ["Early Right FIQ Browns", "P-A"], "34": ["Early Right FIQ Browns F Run Roger", "RUN"], "35": ["Early Right FIQ Browns Z Reverse Louie", "RUN"], "36": ["Early Left FIQ Flood", "PASS"], "37": ["Early Right FIQ Flood", "PASS"], "38": ["Dot Left SQ Mesh", "PASS"], "39": ["Dot Right SQ Mesh", "PASS"], "40": ["Dot Left Stack Oilers", "P-A"], "41": ["Dot Left Stack Oilers H Run Louie", "RUN"], "42": ["Dot Right Stack Oilers", "P-A"], "43": ["Early Left FIQ Oilers", "P-A"], "44": ["Early Left FIQ Oilers F Run Louie", "RUN"], "45": ["Early Left FIQ Oilers H Run Roger", "RUN"], "46": ["Early Left FIQ Oilers H Run", "RUN"], "47": ["Early Left FIQ Oilers F Pass Louie", "P-A"], "48": ["Early Left FIQ Oilers Pass Louie", "P-A"], "49": ["Early Left FIQ Oilers F Pass", "P-A"], "50": ["Early Right FIQ Oilers", "P-A"], "51": ["Dot Left Dragon", "PASS"], "52": ["Dot Right HIQ Return Dragon", "PASS"], "53": ["Early Right Dragon Go Snag", "PASS"], "54": ["Early Left HIQ QB Return", "PASS"], "55": ["Early Right FAQ Rockets C Sleeper", "PASS"], "56": ["Trips Left FIQ F Screen", "SCR"], "57": ["Trips Right FIQ F Screen", "SCR"], "58": ["Trips Left FIQ H Screen", "SCR"], "59": ["Trips Right FIQ H Screen", "SCR"], "60": ["Trips Left FIQ X Screen", "SCR"], "61": ["Trips Right FIQ Z Screen", "SCR"], "62": ["Dot Right Scissors", "PASS"], "70": ["Trips Bunch Panther Fade", "PASS"], "71": ["Trips Bunch Panther Mesh", "PASS"], "72": ["Trips Bunch HIQ Panther Out", "PASS"], "73": ["Trips Bunch HIQ Return Panther Swivel", "PASS"], "74": ["Trips Left All Stick C Quick", "PASS"], "75": ["Trips Right All Stick C Quick", "PASS"], "76": ["Trips Left HIQ All Stick H Out", "PASS"], "77": ["Trips Right HIQ All Stick H Out", "PASS"], "78": ["Diamond Right Bunch Panther Swivel", "PASS"], "79": ["Diamond Left Bunch Panther Pylons", "PASS"], "80": ["Diamond Left Bunch Panther Scissors", "PASS"], "81": ["Diamond Right Bunch Panther Fade", "PASS"]};
+const NOTE={"11": "F right, H fakes left", "31": "F motions and runs left", "10": "Fake off 11: C 4, Y 4, Z 9", "22": "Boot left: Z 3, Y 4, C 5, X 6", "44": "F motions and runs left", "43": "Fake off 44: Y 5, C 6, Z 3", "74": "X, Y, H, Z sit at 4", "75": "X, Y, H, Z sit at 4", "28": "Shot: four verticals, C 11", "29": "Four verticals, C 11", "36": "Three levels left: Y 2, H 7, X 8", "37": "Three levels right: Y 2, H 7, Z 8", "34": "F motions and runs right", "20": "Boot right: X 3, Y 4, C 5, Z 6", "50": "Y 2, C 5, Z go", "16": "Roll right: H 4, Y 6, C 8", "18": "Roll left: H 4, Y 7, C 9", "17": "Roll right: H 4, Y 10, C 10", "19": "Roll left: H 4, Y 10, C 10", "62": "X and H cross, Y and Z cross; X, Y, Z 6, H 7, C 11", "76": "Sit at 4, H out to the right", "77": "Sit at 4, H out to the left", "78": "H flat right, X 4, Z 4", "79": "Y left, H 3 and Z right, X 5", "80": "X and Z cross at 4, H flat left", "81": "Z fade right, Y 3, H 2", "70": "Z fade right, H 2 out", "72": "H out left, Y go, Z 4", "38": "Y 4 and Z 2 cross", "39": "Y 4 and X 2 cross", "71": "Y and Z cross, H 4 left", "73": "H motions in and back, goes right", "56": "Ball to F, left", "57": "Ball to F, right", "58": "Ball to H, left", "59": "Ball to H, right", "60": "Ball to X, left", "61": "Ball to Z, right", "21": "TRICK: F throws back to QB", "23": "TRICK: F throws back to QB", "32": "TRICK: F hands to X, coming right", "35": "TRICK: F hands to Z, coming left", "54": "TRICK: H throws back to QB", "55": "TRICK: C deep right, QB runs a route", "12": "H runs left", "14": "F runs left", "15": "H runs right", "13": "Fake off 14/15", "30": "Fake off 31/32", "33": "Fake off 34/35", "41": "H runs left", "40": "Fake off 41", "24": "F runs right", "25": "Fake off 24", "26": "F runs left", "27": "Fake off 26", "45": "H runs right"};
 P[99]=['Off script','OS'];P[98]=['Kneel down','KN'];
-const MIR={};Object.keys(P).forEach(n=>{n=+n;MIR[n]=n%2?n-1:n+1});
+const MIR={"10": 13, "13": 10, "11": 14, "14": 11, "12": 15, "15": 12, "16": 18, "18": 16, "17": 19, "19": 17, "20": 22, "22": 20, "21": 23, "23": 21, "24": 26, "26": 24, "25": 27, "27": 25, "28": 29, "29": 28, "30": 33, "33": 30, "31": 34, "34": 31, "32": 35, "35": 32, "36": 37, "37": 36, "38": 39, "39": 38, "40": 42, "42": 40, "43": 50, "50": 43, "56": 57, "57": 56, "58": 59, "59": 58, "60": 61, "61": 60, "74": 75, "75": 74, "76": 77, "77": 76, "78": 79, "79": 78, "80": 81, "81": 80};
 const L={
- first:{t:'1st down · normal',p:[12,13,16,17,18,19,24,25,26,28,29,30,31,36,37,38,39,42,43,44,45],n:'Crossers and rubs vs man; the hole behind the corner vs Cover 2. Line to gain in 3 downs.'},
- c2:{p:[],n:'Vs Cover 2: the hole behind the corner; sit in the window under the safeties.'},
- man:{p:[],n:'Vs man: crossers, rubs and motion; keep running.'},
- short:{t:'Short · need 4–6 / 4th',p:[18,19,32,33,36,37,40,41,42,43,46,47,48,49],n:'Ball out quick. Vs Cover 2 sit in the window under the safeties; vs man keep running. Depth past the line to gain.'},
- long:{t:'Long yardage',p:[14,15,20,21,22,23,24,25,26,27,28,29,34,35],n:'Vs Cover 2: Snap (12) and the Smash corner open between the corner and the safety. Vs man: the fake, then the post.'},
- red:{t:'Red zone · 10 to 6',p:[14,15,18,19,22,23,24,25,28,29,32,33,36,37,42,43,48,49,50,51,52,53],n:'Runs still legal. Trips Bunch (Panther) only from their 10 and in. Vs man: motion + crossers. Vs Cover 2: Smash corner to the back pylon.'},
- goal:{t:'Goal line · 5 & in · pass only',p:[20,21,40,41,50,51,52,53],n:'No runs inside the 5. Trips Bunch (Panther) only from their 10 and in.'},
- pat1:{t:'PAT',p:[14,15,24,25,40,41],n:''},
- pat2:{t:'PAT · 2 pts from the 10',p:[10,11,14,15,24,25,28,29]},
- pat3:{t:'PAT · 3 pts from the 17',p:[28,29,14,15,24,25,26,27,34,35]},
- ot1:{t:'OT · 1 pt from the 5 · pass only',p:[14,15,24,25,40,41],n:'Overtime: pass only from the 5.'},
- ot2:{t:'OT · 2 pts from the 10',p:[10,11,14,15,24,25,28,29],n:'Overtime from the 10. Runs legal.'},
- ot3:{t:'OT · 3 pts from the 17',p:[28,29,14,15,24,25,26,27,34,35],n:'Overtime from the 17.'},
- pat23:{t:'PAT · 2 or 3',n:'Two calls for 2 points (from the 10, runs legal), one for 3 points (from the 17). Or tap Take 1: the point is automatic, no snap.'}};
-const SCRIPT=[36,47,14,26,28];
-const SREAD={36:'Read: does a defender run with Z (man)? How fast do they fly to the run?',47:'Read: are the corners pressed up or playing soft?',14:'Read: do the safeties and Mike bite on the fake?',26:'Read: how hard do they rush? Do they keep contain?',28:'Read: does the corner squat on the hitch or sink with the corner route?'};
-const BUNCH=[50,51,52,53];
+ first:{t:'1st down · normal',p:[11,12,14,15,31,34,24,26,41,44,45,10,13,30,33,43,20,22,74,75,36,37,38,39,16,18],n:'Run first, then the fake: 11/12 → 10, 14/15 → 13, 31/32 → 30, 34/35 → 33, 44/45 → 43, 41 → 40, 24 → 25, 26 → 27.'},
+ c2:{p:[76,77,36,37],n:'Beat zone: All Stick H Out (76/77) and Flood (36/37).'},
+ man:{p:[38,39,71,62,73],n:'Beat man: Mesh (38/39), Bunch Mesh (71), Scissors (62), Return Swivel (73).'},
+ pr:{p:[56,57,58,59,60,61],n:'Beat pressure: screens 56–61.'},
+ short:{t:'Short · 1 to 4 yards',p:[74,75,36,37,31,34],n:'All Stick sits at 4; Flood three levels; Browns F runs.'},
+ medium:{t:'Medium · 5 to 9 yards',p:[20,22,43,50,16,18],n:'Astro boots, Oilers fakes, Rodeo/Lasso rolls.'},
+ long:{t:'Long · 10 or more',p:[28,29,17,19,62],n:'Aggie four verticals, Rodeo/Lasso deep, Scissors.'},
+ red:{t:'Red zone · 10 to 6',p:[78,79,80,81,70,72,71,73,74,75,38,39,31,34,11,14],n:'Diamond and Trips Bunch (Panther) only from their 10 and in. Runs still legal.'},
+ goal:{t:'Goal line · 5 & in · pass only',p:[78,79,80,81,70,72,71,73,74,75],n:'No runs inside the 5.'},
+ pat1:{t:'PAT',p:[74,75,78,79],n:''},
+ pat2:{t:'PAT · 2 pts from the 10',p:[78,79,80,81,74,75,38,39,76,77]},
+ pat3:{t:'PAT · 3 pts from the 17',p:[36,37,20,22,43,16,18,62,76,77]},
+ ot1:{t:'OT · 1 pt from the 5 · pass only',p:[78,79,80,81,70,72,74,75],n:'Overtime: pass only from the 5.'},
+ ot2:{t:'OT · 2 pts from the 10',p:[78,79,80,81,74,75,38,39,76,77],n:'Overtime from the 10. Runs legal.'},
+ ot3:{t:'OT · 3 pts from the 17',p:[36,37,20,22,43,16,18,62,76,77],n:'Overtime from the 17.'},
+ pat23:{t:'PAT · 2 or 3',n:'Calls for the try the 1-2-3 chart picks. Or tap Take 1: the point is automatic, no snap.'}};
+const SCRIPT=[11,31,10,22,44,43,74,28];
+const SREAD={11:'First 8 #1 · F right, H fakes left',31:'First 8 #2 · F motions and runs left',10:'First 8 #3 · fake off 11: C 4, Y 4, Z 9',22:'First 8 #4 · boot left: Z 3, Y 4, C 5, X 6',44:'First 8 #5 · F motions and runs left',43:'First 8 #6 · fake off 44: Y 5, C 6, Z 3',74:'First 8 #7 · X, Y, H, Z sit at 4',28:'First 8 #8 · shot: four verticals, C 11'};
+const BUNCH=[70,71,72,73,78,79,80,81];
+const TRICK=[21,23,32,35,54,55];
 const RT={pos:'+ Yds',neg:'− Yds',zero:'0 / Inc',td:'Score',to:'Turnover',punt:'Drive over'};
 const KEY='jvcaller-v2';
 const fresh=()=>({out:[],clk:{rem:1200000,run:false,at:0},onside:false,spot:5,ltg:17,newDrive:true,down:1,zone:'field',need:null,pat:'23',cov:'?',half:1,snaps:[],script:true,dg:true,si:[0,0],sp:0,fr:0,off:{},luPin:false,opp:[],usAdj:[],oto:{1:[0,0,0],2:[0,0,0]},oppMode:'auto',gameDate:'',oppName:'Opponent',skip3:false,to:{1:[0,0,0],2:[0,0,0]}});
@@ -472,7 +477,7 @@ function drawField(){const pct=v=>v/GOAL*100,pat=S.down==='pat',X=v=>S.flip?100-
  $('dd').textContent=ddOf(S.down,S.spot,S.ltg);$('spotT').textContent=(S.onside?'Onside · ':'')+zoneNm(S.spot)+' · '+spotTxt(S.spot)+(S.ltg<GOAL?' → '+(S.ltg===17?'Midfield':S.ltg===33?'Theirs':spotTxt(S.ltg)):'');
  $('fmode').textContent=(sel||penOpen)?(endAt!=null?`${spotTxt(endAt)} (${endAt-S.spot>0?'+':''}${endAt-S.spot})`:'Tap where it ended'):'';
  $('startRow').hidden=!S.newDrive||S.down==='ot';if(document.activeElement!==$('startAt'))$('startAt').value=S.spot;$('startV').textContent='= '+spotTxt(S.spot)}
-const shortNm=t=>{const m=t.match(/^(Early|Trips|Dot|Bunch|Coil|Stack)\s+(Right|Left)\s/);return(m?m[1][0]+m[2][0]+' ':'')+t.replace(/^(Early|Trips|Dot|Bunch|Coil)\s+(Right|Left)\s+/,'').replace(/\b([A-Z]{1,2}IQ|[A-Z]{1,2}AQ|SQ)\b\s*/g,'').replace(/^Bunch\s+/,'').replace(/\s+Run(?=\s+(Louie|Roger)$|$)/,'').replace(/\s+(Louie|Roger)$/,'')};
+const shortNm=t=>{t=t.replace(/^Trips Bunch\s+/,'TB ').replace(/^Diamond (Right|Left) Bunch\s+/,(m,a)=>'D'+a[0]+' ');const m=t.match(/^(Early|Trips|Dot|Bunch|Coil|Stack)\s+(Right|Left)\s/);return(m?m[1][0]+m[2][0]+' ':'')+t.replace(/^(Early|Trips|Dot|Bunch|Coil)\s+(Right|Left)\s+/,'').replace(/\b([A-Z]{1,2}IQ|[A-Z]{1,2}AQ|SQ)\b\s*/g,'').replace(/^Bunch\s+/,'').replace(/\s+Run(?=\s+(Louie|Roger)$|$)/,'').replace(/\s+(Louie|Roger)$/,'')};
 const ydTxt=y=>y==null?'':(y>0?'+':'')+y;
 const SCHED=[["2026-12-04", "Woodinville", "A", "4:30 pm"], ["2026-12-07", "Lake Stevens", "A", "4:30 pm"], ["2026-12-09", "Everett", "A", "7:15 pm"], ["2026-12-11", "Cedarcrest", "H", "4:30 pm"], ["2026-12-14", "Arlington", "A", "4:00 pm"], ["2027-01-05", "Glacier Peak", "A", "4:30 pm"], ["2027-01-07", "Lake Stevens", "H", "4:30 pm"], ["2027-01-12", "Arlington", "H", "4:30 pm"], ["2027-01-14", "Everett", "H", "4:30 pm"], ["2027-01-19", "Monroe", "A", "4:30 pm"], ["2027-01-21", "Cascade", "A", "4:00 pm"], ["2027-01-28", "Cascade", "H", "4:30 pm"], ["2027-02-02", "Monroe", "H", "4:30 pm"], ["2027-02-04", "Glacier Peak", "H", "4:30 pm"]];
 const todayStr=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
@@ -591,7 +596,7 @@ function tryRec(){const el=$('tryRec');if(!el)return;if(S.down!=='pat'){el.hidde
  el.innerHTML=`<b>Try call: ${best===1?'Take 1':'Go for '+best}</b> <span style="color:var(--mut)">(chart · ${lab} after the TD · ${TCOL[col]}${edge})</span>${clk}<ul>${[1,2,3].map(k=>`<li class="${k===best?'best':''}">${k===1?'Take 1 (automatic, no play)':`Go for ${k} from the ${k===2?10:17}${rec(k)}`} → ${d+k>0?'up '+(d+k):d+k<0?'down '+(-(d+k)):'tied'}</li>`).join('')}</ul><div class="why">${why?why+' ':''}The chart assumes you convert 2s about 40% and 3s about 25%. <button class="chlink" data-chart="1">See the full chart</button></div>`}
 
 /* ---- out for today ---- */
-const ROSTER_X=['Ada','Emma','Naiela','Abby','Adrielle'];
+const ROSTER_X=['Emma','Naiela','Abby','Adrielle'];
 // editable rotation (saved on this device)
 const rotSave=()=>{try{localStorage.setItem(ROTKEY,JSON.stringify({ser:SER,x:ROSTER_X}))}catch(e){}};
 const rotEdited=()=>JSON.stringify(SERK.map(k=>SER[k]))!==JSON.stringify(SERK.map(k=>SER_DEF[k]));
@@ -626,18 +631,19 @@ const sit=()=>{if(S.down==='ot')return'ot'+(S.otPts||1);if(S.down==='pat')return
  if(S.down===1)return'first';if(S.need==='short')return'short';if(S.need==='long')return'long';return S.down===4?'short':'first'};
 
 // situation rules (coach, Dec 13)
-const RUNP=Object.keys(P).map(Number).filter(n=>P[n][1]==='RUN');
-const SHORTP=[40,41,42,43,44,45,46,47,48,49,32,33];
-const DEEPP=[14,15,20,21,22,23,24,25,26,27,28,29,34,35];
-const MIDP=[40,41,42,43,32,33,24,25];
-const SHOTP=[28,29,34,35,14,15,20,21,22,23,26,27];
+const covNm=c=>({c2:'zone',man:'man',pr:'pressure'})[c]||c;
+const RUNP=Object.keys(P).map(Number).filter(n=>P[n][1]==='RUN'&&!TRICK.includes(n));
+const SHORTP=[74,75,76,77,38,39,56,57,58,59,60,61,51,52,20,22,36,37];
+const DEEPP=[28,29,17,19,62,16,18,43,50,53,10,13,30,33,47,48,49,36,37];
+const MIDP=[74,75,76,77,38,39,71];
+const SHOTP=[28,29,62,17,19,53,21,23,54,55];
 function catOf(){const d=S.down;if(typeof d!=='number'||S.spot>=45)return null;const dist=S.ltg-S.spot,toGoal=S.ltg>=GOAL;
  if(d===4&&(dist<=5||toGoal))return{c:'mid',t:`4th & ${toGoal?'Goal':dist} · middle passes`,pool:MIDP};
  if(S.spot>=40)return null;
  if(d===1)return dist<=6?{c:'run1',t:`1st & ${dist} · heavy run`,pool:[...RUNP,...SHORTP]}:null;
  if(d===4)return{c:'deep',t:`4th & ${dist} · deep routes`,pool:DEEPP};
- if(dist>=10)return d===3?{c:'deep',t:`3rd & ${dist} · deep routes only`,pool:DEEPP}:{c:'deep2',t:`2nd & ${dist} · deeper routes`,pool:[...DEEPP,...RUNP,...SHORTP]};
- return{c:'rs',t:`${ord(d)} & ${dist} · runs & short passes`,pool:[...RUNP,...SHORTP]}}
+ if(dist>=10)return d===3?{c:'deep',t:`3rd & ${dist} · deep routes only`,pool:[...new Set([...L.long.p,...DEEPP])]}:{c:'deep2',t:`2nd & ${dist} · deeper routes`,pool:[...DEEPP,...RUNP,...SHORTP]};
+ return dist<=4?{c:'rs',t:`${ord(d)} & ${dist} · short: runs & quick passes`,pool:[...new Set([...RUNP,...L.short.p,...MIDP])]}:{c:'rs',t:`${ord(d)} & ${dist} · medium: runs & short passes`,pool:[...new Set([...RUNP,...L.medium.p,...SHORTP])]}}
 const title=k=>{if(!/^(pat|ot)/.test(k)){const c=catOf();if(c)return c.t}return k==='first'&&S.down!==1?ord(S.down)+' down · normal':L[k].t};
 const dgImg=n=>+n===99||+n===98?'':S.dg?`<img class="dg" src="d/${n}.webp" alt="Diagram of play ${n}" loading="lazy">`:'';
 const F3=(a,b)=>[a,a,a,b,b,b];
@@ -686,9 +692,9 @@ function lineupUI(){const n=curSer(),nx=serAt(S.half,S.si[S.half-1]+1),POS=['QB'
 const good=r=>r==='pos'||r==='td';
 const callStats=()=>{const m={};S.snaps.forEach(s=>{if(s.auto||s.punt||s.pen||s.down==='pat'||s.down==='ot'||+s.num===98)return;const c=m[s.num]||(m[s.num]={n:0,pos:0,neg:0,zero:0,td:0,to:0,y:0,yn:0,cov:{}});c.n++;c[s.r]++;if(s.yds!=null){c.y+=s.yds;c.yn++}const cv=c.cov[s.cov]||(c.cov[s.cov]={n:0,g:0});cv.n++;if(good(s.r))cv.g++});return m};
 // prior expected gain (yds) and risk (0 safe … 1 boom-or-bust) per play family
-const PRIOR=n=>{n=+n;if([12,13].includes(n))return[5,.35];if(P[n]&&P[n][1]==='RUN')return[4,.25];if(n>=14&&n<=23)return[8,.45];if(n===32||n===33)return[5,.3];if(n===24||n===25)return[7,.4];if(n===26||n===27)return[7,.4];if(n===28||n===29)return[9,.5];if(n===34||n===35)return[8,.45];if(n>=40&&n<=43)return[5,.25];if(n>=44&&n<=49)return[5,.2];if(n===50||n===51)return[8,.55];if(n===52||n===53)return[6,.4];return[5,.35]};
+const PRIOR=n=>{n=+n;if(n===32||n===35)return[6,.45];if(P[n]&&P[n][1]==='RUN')return[4,.25];if(P[n]&&P[n][1]==='SCR')return[4,.2];if([21,23,54,55].includes(n))return[9,.6];if(n===28||n===29)return[10,.6];if(n===62)return[9,.5];if(n===17||n===19)return[9,.5];if(n===16||n===18)return[7,.4];if(n===53)return[9,.55];if(n===51||n===52)return[6,.35];if(n===20||n===22)return[6,.3];if(n===25||n===27)return[5,.25];if(n===36||n===37)return[6,.3];if(n===38||n===39)return[5,.25];if(n>=74&&n<=77)return[4,.15];if(n===70||n===81)return[8,.55];if(BUNCH.includes(n))return[5,.35];if(P[n]&&P[n][1]==='P-A')return[7,.4];return[5,.35]};
 // payoff play: plays that set it up
-const SETUP={14:[10,12,11,13],15:[11,13,10,12],12:[10,11],13:[11,10],20:[16,17],21:[17,16],22:[18,19],23:[19,18],32:[30,31],33:[31,30],38:[36,37],39:[37,36],36:[38,39],37:[39,38],28:[40,42,41,43],29:[41,43,40,42],26:[46,48,47,49],27:[47,49,46,48]};
+const SETUP={10:[11,12],13:[14,15],30:[31,32],33:[34,35],43:[44,45],40:[41],25:[24],27:[26],47:[44,46],48:[44,45,46],49:[44,46],50:[44,45],74:[76],75:[77],76:[74],77:[75],80:[78],81:[79]};
 
 function suggest(){
  const k=sit(),cs=callStats(),noRun=k==='goal'||k.startsWith('pat'),plays=S.snaps.filter(s=>s.down!=='pat'&&s.down!=='ot'&&!s.punt&&!s.pen);
@@ -701,7 +707,7 @@ function suggest(){
   const two=pick(a,2,[]);return[...two,...pick(b,1,two)]}
  const cat=catOf();
  const pool=new Set(cat?cat.pool:L[k].p);
- if(!noRun&&!cat){(S.cov==='man'?L.man.p:S.cov==='c2'?L.c2.p:[...L.man.p,...L.c2.p]).forEach(n=>pool.add(n));if(k==='first')L.first.p.forEach(n=>pool.add(n))}
+ if(!noRun&&!cat){(S.cov==='man'?L.man.p:S.cov==='c2'?L.c2.p:S.cov==='pr'?L.pr.p:[...L.man.p,...L.c2.p]).forEach(n=>pool.add(n));if(k==='first')L.first.p.forEach(n=>pool.add(n))}
  const sc=rank([...pool],k,noRun,cs,plays);
  const out=[],used=new Set();
  if(S.script&&!k.startsWith('pat')){const nx=SCRIPT.find(n=>!plays.some(s=>s.num===n));
@@ -712,6 +718,8 @@ function suggest(){
  else if(cat&&cat.c==='deep2'){take(n=>DEEPP.includes(n),3-out.filter(x=>DEEPP.includes(x.n)).length);take(n=>!DEEPP.includes(n),1)}
  take(()=>true,4);
  if(!cat||cat.c==='rs')for(const want of [true,false]){if(out.length>=3&&!out.some(x=>isRun(x.n)===want)){const alt=sc.find(x=>isRun(x.n)===want&&!used.has(x.n)&&!used.has(MIR[x.n]));if(alt){const i=out.length-1;used.delete(out[i].n);out[i]=alt;used.add(alt.n)}}}
+ {const cl=S.cov==='man'?L.man.p:S.cov==='c2'?L.c2.p:S.cov==='pr'?L.pr.p:null;
+  if(cl&&out.length>=4&&!out.some(x=>cl.includes(x.n))){const alt=sc.find(x=>cl.includes(x.n)&&!used.has(x.n));if(alt){const i=out.length-1;used.delete(out[i].n);out[i]=alt;used.add(alt.n)}}}
  // 5th card: take a shot
  const d=S.down,dist=S.ltg-S.spot,lastP=plays.at(-1),marg=usPts()-S.opp.reduce((a,x)=>a+x.p,0);
  const recentShot=plays.slice(-3).some(x=>SHOTP.includes(+x.num)||BUNCH.includes(+x.num));
@@ -754,8 +762,9 @@ function rank(nums,k,noRun,cs,plays){
   // results this game
   if(c){const g=c.pos+c.td;v+=(g/c.n-.5)*30+c.td*6-c.to*15-c.neg*4;r.push([g/c.n>=.5?9:6,`${g} of ${c.n} worked${c.td?' · TD':''}${c.to?' · '+c.to+' TO':''}`])}
   // the look: how this play did against the coverage they're showing
-  if(S.cov!=='?'){const cv=c&&c.cov[S.cov];if(cv&&cv.n){v+=(cv.g/cv.n-.5)*24;r.push([cv.g/cv.n>=.5?9:6,`${cv.g}/${cv.n} vs ${S.cov==='c2'?'Cov 2':'man'}`])}
-   else{const fam=plays.filter(x=>x.cov===S.cov&&(P[x.num][1]==='RUN')===isRun);if(fam.length>=2){const g=fam.filter(x=>good(x.r)).length/fam.length;v+=(g-.5)*14;if(g>=.6)r.push([5,`${isRun?'Runs':'Passes'} working vs ${S.cov==='c2'?'Cov 2':'man'}`])}}}
+  {const cl=S.cov==='man'?L.man.p:S.cov==='c2'?L.c2.p:S.cov==='pr'?L.pr.p:null;if(cl&&cl.includes(n)&&!pat){v+=14;r.push([8,`Beats ${covNm(S.cov)} on the sheet`])}}
+  if(S.cov!=='?'){const cv=c&&c.cov[S.cov];if(cv&&cv.n){v+=(cv.g/cv.n-.5)*24;r.push([cv.g/cv.n>=.5?9:6,`${cv.g}/${cv.n} vs ${covNm(S.cov)}`])}
+   else{const fam=plays.filter(x=>x.cov===S.cov&&(P[x.num][1]==='RUN')===isRun);if(fam.length>=2){const g=fam.filter(x=>good(x.r)).length/fam.length;v+=(g-.5)*14;if(g>=.6)r.push([5,`${isRun?'Runs':'Passes'} working vs ${covNm(S.cov)}`])}}}
   // setups: has the defense been shown the look this play feeds off?
   const su=SETUP[n];if(su){const sn=famN(su),mine=c?c.n:0;if(sn.length>=2&&mine<=sn.length/2){const worked=sn.filter(x=>good(x.r)).length;v+=10+4*Math.min(sn.length,4)+worked*3;r.push([9,`Set up by ${[...new Set(sn.map(x=>x.num))].join('/')} (${sn.length}×)`])}}
   // the mirror worked
@@ -779,9 +788,9 @@ function render(){
  [['cov','cov'],['pat','pat'],['half','half']].forEach(([id,key])=>document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v)===String(S[key]))));
  $('pat').hidden=!pat;
  $('sitT').textContent=title(k);
- $('sitN').textContent=[L[k].n,!pat&&k!=='goal'&&S.cov==='c2'?L.c2.n:'',!pat&&k!=='goal'&&S.cov==='man'?L.man.n:''].filter(Boolean).join(' ');
+ $('sitN').textContent=[L[k].n,!pat&&k!=='goal'&&S.cov==='c2'?L.c2.n:S.cov==='pr'?L.pr.n:'',!pat&&k!=='goal'&&S.cov==='man'?L.man.n:''].filter(Boolean).join(' ');
  const sg=suggest();curShown=sg.map(x=>x.n);{const lead=usPts()-S.opp.reduce((a,x)=>a+x.p,0);if(S.two&&lead>0&&typeof S.down==='number'&&!sg.some(x=>x.n===98)){sg.unshift({n:98,r:[`Up ${lead} in the final 2:00: kneel to keep the clock running`]});sg.length=Math.min(sg.length,4)}}
- $('cards').innerHTML=sg.map(x=>`<button class="card${x.shot?' shot':''}" data-n="${x.n}" ${x.pts?`data-pts="${x.pts}"`:''} aria-pressed="${sel===x.n&&(!x.pts||selPts===x.pts)}"><span class="num">${x.n}</span><span class="nm">${x.shot?'<span class="shotlab">Take a shot</span>':''}<span class="tag t-${P[x.n][1]}">${P[x.n][1]}</span>${esc(P[x.n][0])}</span>${x.pts?`<span class="script">For ${x.pts} pts</span>`:''}${x.script?`<span class="script">${esc(x.r[0])}</span>`:`<span class="why">${esc(x.r.join(' · '))}</span>`}${dgImg(x.n)}</button>`).join('');
+ $('cards').innerHTML=sg.map(x=>`<button class="card${x.shot?' shot':''}" data-n="${x.n}" ${x.pts?`data-pts="${x.pts}"`:''} aria-pressed="${sel===x.n&&(!x.pts||selPts===x.pts)}"><span class="num">${x.n}</span><span class="nm">${x.shot?'<span class="shotlab">Take a shot</span>':''}<span class="tag t-${P[x.n][1]}">${P[x.n][1]}</span>${esc(P[x.n][0])}</span>${NOTE[x.n]?`<span class="pnote">${esc(NOTE[x.n])}</span>`:''}${x.pts?`<span class="script">For ${x.pts} pts</span>`:''}${x.script?`<span class="script">${esc(x.r[0])}</span>`:`<span class="why">${esc(x.r.join(' · '))}</span>`}${dgImg(x.n)}</button>`).join('');
  $('prev').innerHTML=sel&&!sg.some(x=>x.n===sel)?`<div class="prev"><div class="nm"><span class="tag t-${P[sel][1]}">${P[sel][1]}</span><b>${sel}</b> ${esc(P[sel][0])}</div>${dgImg(sel)}</div>`:'';
  const noRun=k==='goal'||k==='ot1';
  if(sel&&noRun&&P[sel][1]==='RUN')sel=null;
@@ -962,5 +971,5 @@ render();drawGames();cloudShow();
 }
 </script>
 
-<div style="text-align:center;font:12px system-ui,sans-serif;color:#8a94a8;padding:10px 0 calc(20px + env(safe-area-inset-bottom,0px))">App version: Dec 14, 9:52 AM</div>
+<div style="text-align:center;font:12px system-ui,sans-serif;color:#8a94a8;padding:10px 0 calc(20px + env(safe-area-inset-bottom,0px))">App version: Dec 30, 5:55 PM</div>
 <script>if('serviceWorker' in navigator)window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update().catch(()=>{})}).catch(()=>{});let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(done)return;done=true;location.reload()})});</script></body></html>
